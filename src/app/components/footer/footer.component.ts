@@ -1,6 +1,5 @@
 // src/app/components/footer/footer.component.ts
 import { Component } from '@angular/core';
-import { ScrollService } from '../../services/scroll.service';
 
 interface FooterLink {
   label:     string;
@@ -25,9 +24,4 @@ export class FooterComponent {
     { label: 'Contact',  sectionId: 'cta'          },
   ];
 
-  constructor(private scrollService: ScrollService) {}
-
-  navigate(sectionId: string): void {
-    this.scrollService.scrollToSection(sectionId);
-  }
 }

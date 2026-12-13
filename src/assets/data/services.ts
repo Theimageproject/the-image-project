@@ -1,9 +1,14 @@
 export const services = [
     {
         num: '01',
+        slug: 'korean-personal-colour-analysis',
+        pageTitle: 'Korean Personal Colour Analysis',
         name: 'Korean Color Analysis',
         desc: 'Identify your ideal color palette through expert analysis ensuring every outfit, accessory, and makeup choice works in harmony with your natural features.',
-        image: '/assets/images/1.webp',
+        image: '/img/1.webp',
+        imageAlt: 'A palette and fabric swatches arranged for personal colour analysis.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: '',
@@ -33,9 +38,14 @@ export const services = [
     },
     {
         num: '02',
+        slug: 'body-shape-assessment',
+        pageTitle: 'Body Shape Assessment',
         name: 'Body Shape Assessment',
         desc: 'Understand your body shape and learn how to dress in a way that fits, flatters, and highlights your best features.',
-        image: '/assets/images/2.webp',
+        image: '/img/2.webp',
+        imageAlt: 'A body proportion diagram showing common garment shape categories.',
+        imageWidth: 900,
+        imageHeight: 1008,
         data: [
             {
                 secname: '',
@@ -64,9 +74,14 @@ export const services = [
     },
     {
         num: '03',
+        slug: 'face-shape-evaluation',
+        pageTitle: 'Face Shape Evaluation',
         name: 'Face Shape Evaluation',
         desc: 'Find the right hairstyles, accessories, and eyewear that best complement your natural facial structure. This session ensures every detail near your face enhances your overall look effortlessly.',
-        image: '/assets/images/3.webp',
+        image: '/img/3.webp',
+        imageAlt: 'A facial proportion illustration with face shape and feature guides.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: '',
@@ -96,9 +111,14 @@ export const services = [
     },
     {
         num: '04',
+        slug: 'power-dressing',
+        pageTitle: 'Power Dressing',
         name: 'Power Dressing',
         desc: "Build a wardrobe that communicates confidence and credibility perfect for professional and public-facing roles. From meetings to media, you'll know exactly what to wear to leave the right impression.",
-        image: '/assets/images/4.webp',
+        image: '/img/4.webp',
+        imageAlt: 'Tailored professional outfits arranged for a polished wardrobe.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: '',
@@ -127,9 +147,14 @@ export const services = [
     },
     {
         num: '05',
+        slug: 'presence-and-image-edit',
+        pageTitle: 'Presence & Image Edit',
         name: 'Presence & Image Edit',
         desc: "A strategic refinement of your external image so it reflects confidence, clarity, and leadership—without feeling forced or inauthentic.",
-        image: '/assets/images/5.webp',
+        image: '/img/5.webp',
+        imageAlt: 'A personal image guide displayed on a laptop beside a style board.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: '',
@@ -158,9 +183,14 @@ export const services = [
     },
     {
         num: '06',
+        slug: 'signature-style-discovery',
+        pageTitle: 'Signature Style Discovery',
         name: 'Signature Style Discovery',
         desc: "A strategic refinement of your external image so it reflects confidence, clarity, and leadership—without feeling forced or inauthentic.",
-        image: '/assets/images/6.webp',
+        image: '/img/6.webp',
+        imageAlt: 'A signature style worksheet with wardrobe direction and personal style notes.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: '',
@@ -189,9 +219,14 @@ export const services = [
     },
     {
         num: '07',
+        slug: 'style-reset',
+        pageTitle: 'Style Reset',
         name: 'Style Reset',
         desc: "A full image refresh for life transitions career changes, body changes, or simply the desire to reinvent your look. This service realigns your wardrobe and style to match the person you are today.",
-        image: '/assets/images/7.webp',
+        image: '/img/7.webp',
+        imageAlt: 'A style reset diagram illustrating a complete wardrobe and image refresh.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: '',
@@ -219,9 +254,14 @@ export const services = [
     },
     {
         num: '08',
+        slug: 'personal-styling-and-event-shopping',
+        pageTitle: 'Personal Styling and Event Shopping',
         name: 'Personal Styling / Shopping for Events',
         desc: "Guided shopping experience tailored to your colors, fit, and lifestyle online or in-store. Whether it's a wardrobe update or a specific event, you'll buy what works not just what's trending.",
-        image: '/assets/images/8.webp',
+        image: '/img/8.webp',
+        imageAlt: 'An occasion outfit displayed with coordinated accessories and shopping items.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: 'PERSONAL STYLING FOR AN EVENT',
@@ -271,9 +311,14 @@ export const services = [
     },
     {
         num: '09',
+        slug: 'the-wedding-edit',
+        pageTitle: 'The Wedding Edit',
         name: 'The Wedding Edit',
         desc: "One-time styling for weddings, shoots, or special events. Outfits, accessories, and finishing touches included.",
-        image: '/assets/images/9.webp',
+        image: '/img/9.webp',
+        imageAlt: 'Wedding attire and accessories arranged for a coordinated wedding look.',
+        imageWidth: 900,
+        imageHeight: 900,
         data: [
             {
                 secname: '',

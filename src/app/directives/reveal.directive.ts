@@ -5,7 +5,10 @@ import {
   Input,
   OnInit,
   OnDestroy,
+  Inject,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { PLATFORM_ID } from '@angular/core';
 
 @Directive({
   selector: '[appReveal]',
@@ -14,14 +17,19 @@ export class RevealDirective implements OnInit, OnDestroy {
   /** Optional delay index: 0 | 1 | 2 | 3 | 4 */
   @Input() revealDelay: 0 | 1 | 2 | 3 | 4 = 0;
 
-  private observer!: IntersectionObserver;
+  private observer?: IntersectionObserver;
 
-  constructor(private el: ElementRef<HTMLElement>) {}
+  constructor(
+    private el: ElementRef<HTMLElement>,
+    @Inject(PLATFORM_ID) private platformId: object,
+  ) {}
 
   ngOnInit(): void {
     const host = this.el.nativeElement;
 
-    // Base reveal class is always applied
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    // Reveal classes are only applied in browsers so prerendered content stays visible.
     host.classList.add('reveal');
 
     // Add delay class if requested
@@ -34,7 +42,7 @@ export class RevealDirective implements OnInit, OnDestroy {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            this.observer.unobserve(entry.target);
+            this.observer?.unobserve(entry.target);
           }
         });
       },

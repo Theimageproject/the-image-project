@@ -1,18 +1,23 @@
 // src/app/components/content/content.component.ts
-import { Component } from '@angular/core';
-import { ScrollService } from '../../services/scroll.service';
-import { DetailedviewComponent } from '../detailedview/detailedview.component';
-import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { DOCUMENT } from '@angular/common';
+import { Component, Inject, OnDestroy } from '@angular/core';
 import { services } from '../../../assets/data/services';
 import { steps } from '../../../assets/data/steps';
 import { testimonials } from '../../../assets/data/testimonials';
+import { CLARITY_CALL_BODY_ENCODED, CLARITY_CALL_GMAIL_URL, CLARITY_CALL_MAILTO, CLARITY_CALL_SUBJECT } from '../../services/clarity-call-email';
+import { Subject, takeUntil, timer } from 'rxjs';
 
 interface Service {
   num: string;
   name: string;
+  slug: string;
+  pageTitle: string;
   desc: string;
   wide?: boolean;
   image?: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   data?: any;
 }
 
@@ -35,9 +40,7 @@ interface Testimonial {
   templateUrl: './content.component.html',
   styleUrls: ['./content.component.css'],
 })
-export class ContentComponent {
-
-  selectedservice: string = undefined!;
+export class ContentComponent implements OnDestroy {
 
   services: Service[] = services;
 
@@ -47,57 +50,53 @@ export class ContentComponent {
 
   // content.component.ts
 
-  readonly mailSubject = encodeURIComponent(
-    'Clarity Call Request — The Image Project'
-  );
+  readonly mailSubject = CLARITY_CALL_SUBJECT;
+  readonly mailBody = CLARITY_CALL_BODY_ENCODED;
+  readonly mailTo = CLARITY_CALL_MAILTO;
+  readonly gmailUrl = CLARITY_CALL_GMAIL_URL;
 
-  constructor(private scrollService: ScrollService, private dialog: MatDialog) { }
+  private destroy$ = new Subject<void>();
+  private visibilityHandler?: () => void;
 
-  navigate(sectionId: string): void {
-    this.scrollService.scrollToSection(sectionId);
-  }
+  constructor(@Inject(DOCUMENT) private document: Document) { }
 
   onImgError(event: Event): void {
     console.error('Image failed to load:', (event.target as HTMLImageElement).src);
   }
 
 
-  openMail(): void {
-    const mailBody = encodeURIComponent(
-      `Hello,
+  openMail(event: MouseEvent): void {
+    event.preventDefault();
+    let appOpened = false;
 
-I came across The Image Project and would love to explore your services further.
+    this.visibilityHandler = () => {
+      if (this.document.visibilityState === 'hidden') {
+        appOpened = true;
+      }
+    };
 
-I’d like to schedule a Clarity Call and have shared my details below:
+    this.document.addEventListener('visibilitychange', this.visibilityHandler);
 
-👤 Name:
-📱 Phone Number:
-📍 City / Location:
+    window.location.href = this.mailTo;
+    timer(1000)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        if (this.visibilityHandler) {
+          this.document.removeEventListener('visibilitychange', this.visibilityHandler);
+          this.visibilityHandler = undefined;
+        }
 
-🎯 Area of Interest:
-(Specific service or open to guidance)
-
-💬 What I’m Looking For:
-(Anything you’d like us to know—your goals, current challenges, or what you’d like to change)
-
-Looking forward to connecting.
-
-Warm regards,
-[Your Name]
-`
-    );
-    const mailTo = `mailto:consult@theimageproject.in?subject=${this.mailSubject}&body=${mailBody}`;
-    window.location.href = mailTo;  // ← this is the key, NOT window.open()
+        if (!appOpened) {
+          window.open(this.gmailUrl, '_blank', 'noopener');
+        }
+      });
   }
 
-
-  showMore(service: Service): void {
-    const dialogREf = this.dialog.open(DetailedviewComponent, {
-      data: service, panelClass: 'custom-dialog-container'
-    });
-
-    dialogREf.afterClosed().subscribe(result => {
-
-    });
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    if (this.visibilityHandler) {
+      this.document.removeEventListener('visibilitychange', this.visibilityHandler);
+    }
   }
 }

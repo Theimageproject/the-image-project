@@ -5,7 +5,6 @@ import {
   OnDestroy,
   HostListener,
 } from '@angular/core';
-import { ScrollService } from '../../services/scroll.service';
 
 interface NavLink {
   label: string;
@@ -31,7 +30,7 @@ export class TopNavComponent implements OnInit, OnDestroy {
     { label: 'Contact', sectionId: 'cta' },
   ];
 
-  constructor(private scrollService: ScrollService) { }
+  constructor() { }
 
   ngOnInit(): void { }
   ngOnDestroy(): void { }
@@ -50,13 +49,7 @@ export class TopNavComponent implements OnInit, OnDestroy {
     }
   }
 
-  navigate(sectionId: string): void {
-    this.isMobileOpen = false;
-    this.scrollService.scrollToSection(sectionId);
-  }
-
-  scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileMenu(): void {
     this.isMobileOpen = false;
   }
 

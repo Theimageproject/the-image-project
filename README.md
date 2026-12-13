@@ -1,95 +1,45 @@
-# The Image Project — Angular Application
+# The Image Project
 
-## Project Structure
+Angular 17 website for The Image Project, with prerendered homepage, founder profile and service pages.
 
-```
-src/
-├── index.html                          ← App entry point
-├── main.ts                             ← Angular bootstrap
-├── styles.css                          ← ★ ALL global styles & design tokens
-└── app/
-    ├── app.module.ts                   ← Module: declares all components
-    ├── app.component.ts                ← Root shell (nav + content + footer)
-    │
-    ├── services/
-    │   └── scroll.service.ts           ← Smooth scroll-to-section logic
-    │
-    ├── directives/
-    │   └── reveal.directive.ts         ← IntersectionObserver scroll reveal
-    │
-    └── components/
-        ├── top-nav/
-        │   ├── top-nav.component.ts    ← Nav state, scroll detection, links
-        │   ├── top-nav.component.html  ← Nav markup + mobile menu
-        │   └── top-nav.component.css   ← Hamburger states only
-        │
-        ├── content/
-        │   ├── content.component.ts    ← Services/steps/testimonials data
-        │   ├── content.component.html  ← All 6 page sections
-        │   └── content.component.css   ← (minimal — global handles sections)
-        │
-        └── footer/
-            ├── footer.component.ts     ← Footer links + year
-            ├── footer.component.html   ← Footer markup
-            └── footer.component.css    ← (minimal — global handles footer)
-```
-
-## Setup & Run
+## Run locally
 
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Start dev server
-ng serve
-
-# 3. Open browser
-# http://localhost:4200
+npm start
 ```
 
-## Key Design Decisions
+`npm start` creates responsive image files and serves the app through Angular SSR at `http://localhost:4200`.
 
-### Styles Architecture
-- **All CSS class names are global** in `src/styles.css`
-- Component `.css` files hold only isolated overrides (hamburger states, etc.)
-- No ViewEncapsulation changes needed — global classes are accessible everywhere
-- CSS custom properties (`--accent`, `--cream`, etc.) power the entire theme
+## Build for Netlify
 
-### Scroll-to-Section (Nav Feature)
-- `ScrollService.scrollToSection(id)` is the single source of truth
-- Accounts for fixed navbar height (80px offset)
-- Called from `TopNavComponent`, `ContentComponent` (service links), and `FooterComponent`
-- Every nav link maps `label → sectionId` matching the HTML `id` attributes
-
-### Reveal Animations
-- `[appReveal]` directive uses `IntersectionObserver` — no scroll listeners
-- `[revealDelay]="1"` maps to `.reveal-delay-1` (stagger children)
-- Auto-disconnects observer after element is visible (performance)
-
-### Responsive Breakpoints
-| Breakpoint        | Behaviour                              |
-|-------------------|----------------------------------------|
-| ≥ 1800px          | `--section-px: 160px` (ultra-wide)     |
-| ≥ 1440px          | `--section-px: 120px` (large desktop)  |
-| Default           | `--section-px: 80px`                   |
-| ≤ 1100px (tablet) | 2-col grids, adjusted spacing          |
-| ≤ 900px (mobile)  | Single column, hamburger menu          |
-| ≤ 540px (sm)      | Further font/padding reductions        |
-
-## Customisation
-
-### Replace placeholder content
-- **Founder name** → `content.component.html` → `.founder-tag-name`
-- **Services** → `content.component.ts` → `services[]` array
-- **Testimonials** → `content.component.ts` → `testimonials[]` array
-- **CTA email** → `content.component.html` → `href="mailto:..."`
-
-### Replace placeholder images
-The `.hero-img-figure`, `.founder-img-placeholder` etc. are CSS silhouette
-placeholders. Replace with:
-```html
-<img src="assets/founder.jpg" alt="Founder" class="founder-real-img" />
+```bash
+npm run build
 ```
 
-### Accent colour
-Change `--accent: #AF848C` in `styles.css` `:root` to update every accent.
+The build optimizes the source images and prerenders all routes into `dist/the-image-project/browser`. Netlify is configured in `netlify.toml` to publish that folder. No Node server is required for the deployed prerendered pages.
+
+## Routes
+
+- `/` — homepage
+- `/dr-meghana-muralidharan/` — founder profile
+- `/korean-personal-colour-analysis/`
+- `/body-shape-assessment/`
+- `/face-shape-evaluation/`
+- `/power-dressing/`
+- `/presence-and-image-edit/`
+- `/signature-style-discovery/`
+- `/style-reset/`
+- `/personal-styling-and-event-shopping/`
+- `/the-wedding-edit/`
+- `/corporate-image-workshops/`
+
+Routes and prerender list are in `src/app/app.routes.ts` and `angular.json`. Service copy and original images are in `src/assets/data` and `src/assets/images`.
+
+## Images and fonts
+
+`npm run optimize:images` creates WebP and AVIF responsive variants in `public/img` from the originals in `src/assets/images`. The site uses self-hosted Cormorant Garamond and Jost fonts from Fontsource packages.
+
+## Crawl and accessibility files
+
+`public/robots.txt` and `public/sitemap.xml` are published at the site root. The homepage and service pages include canonical and Open Graph metadata, and structured data is generated from confirmed on-site facts. Reveal animations are browser-only so prerendered text remains visible to crawlers and users.

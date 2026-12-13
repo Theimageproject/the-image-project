@@ -12,9 +12,12 @@
       difference between<br>
       <em>being seen</em> and <em>being chosen.</em>
     </h1>
+    <p class="hero-sub">
+      Personal image consulting by Dr. Meghana Muralidharan: Korean colour analysis, body and face shape assessment, and personal styling.
+    </p>
     <p class="hero-eyebrow">Personal Image Consulting</p>
 
-    <p class="hero-sub">
+    <p class="hero-tagline">
       Refining appearance. Sharpening presence. Defining the difference.
     </p>
 
@@ -26,7 +29,8 @@
   </div>
 
   <div class="hero-right">
-    <img src="/assets/images/brand_image.webp" (error)="onImgError($event)" alt="The Image Project">
+    <img src="/img/brand_image.webp" width="1000" height="999" alt="The Image Project logo"
+      fetchpriority="high" decoding="async">
   </div>
 
 
@@ -59,10 +63,11 @@
 
   <div class="founder-image-col">
     <div class="founder-img-wrap">
-      <img src="/assets/images/founder.webp" (error)="onImgError($event)" alt="Dr. Meghana">
+      <img src="/img/founder.webp"
+        alt="Dr. Meghana Muralidharan, Image Consultant and Personal Colour Analyst" loading="lazy" decoding="async">
     </div>
     <div class="founder-tag">
-      <span class="founder-tag-name">Dr. Meghana Muralidharan</span>
+      <a class="founder-tag-name" href="/dr-meghana-muralidharan/">Dr. Meghana Muralidharan</a>
       <span class="founder-tag-title">Image Consultant &amp; Color Analyst</span>
     </div>
   </div>
@@ -118,20 +123,22 @@
     <div *ngFor="let service of services; let i = index" class="service-card" [class.service-card--wide]="service.wide"
       appReveal [revealDelay]="1">
       <span class="service-num">{{ service.num }}</span>
-      <span class="service-img">
-        <img [src]="service.image" (error)="onImgError($event)" [alt]="service.name">
-      </span>
+      <picture class="service-img">
+        <img [src]="service.image" [attr.width]="service.imageWidth" [attr.height]="service.imageHeight"
+          [alt]="service.imageAlt" loading="lazy" decoding="async">
+      </picture>
       <h3 class="service-name" [class.service-name--lg]="service.wide">
         {{ service.name }}
       </h3>
       <!-- <p class="service-desc">{{ service.desc }}</p> -->
-      <span class="service-link" (click)="showMore(service)">Know More</span>
+      <a class="service-link" [href]="'/' + service.slug + '/'">Explore {{ service.pageTitle }}</a>
     </div>
   </div>
   <div class="services-corporate">
-    <h1 class="corporateservice">
-      *For brands and corporates, curated group experiences are available on request.
-    </h1>
+    <p class="corporateservice">
+      For brands and corporates, curated group experiences are available on request.
+      <a href="/corporate-image-workshops/">Explore corporate image workshops</a>.
+    </p>
   </div>
 
 </section>
@@ -209,9 +216,13 @@
       A single consultation is all it takes to begin. Let’s understand what works for you and define the right direction
       forward.
     </p>
-    <a (click)="openMail()" target="_top" class="btn-light">
+    <a [href]="mailTo" (click)="openMail($event)" class="btn-light">
       Book a clarity call
     </a>
+    <p class="cta-email-fallback">
+      If your email app does not open, email us at
+      <a href="mailto:consult@theimageproject.in">consult&#64;theimageproject.in</a>.
+    </p>
     <!-- <p class="cta-sub">
       Spaces are limited — we work with a small, curated number of clients at a time.
     </p> -->

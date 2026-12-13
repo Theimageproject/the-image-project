@@ -1,23 +1,23 @@
 <!-- src/app/components/top-nav/top-nav.component.html -->
 
-<nav class="navbar" [class.scrolled]="isScrolled">
+<nav class="navbar" [class.scrolled]="isScrolled" aria-label="Primary navigation">
 
   <!-- Brand Logo -->
-  <span class="nav-logo" (click)="scrollToTop()">
-    <img src="/assets/images/bi.webp" alt="">
+  <a class="nav-logo" href="/" aria-label="The Image Project home">
+    <img src="/img/bi.webp" alt="">
     The Image Project
-  </span>
+  </a>
 
   <div class="nav-list">
     <!-- Desktop Navigation Links -->
     <ul class="nav-links">
       <li *ngFor="let link of navLinks">
-        <a (click)="navigate(link.sectionId)">{{ link.label }}</a>
+        <a [href]="'/#' + link.sectionId">{{ link.label }}</a>
       </li>
     </ul>
 
     <!-- Desktop CTA -->
-    <span class="nav-cta" (click)="navigate('cta')">Begin</span>
+    <a class="nav-cta" href="/#cta">Begin</a>
 
     <!-- Hamburger (Mobile) -->
     <button class="hamburger" (click)="toggleMobileMenu()" aria-label="Toggle menu">
@@ -32,9 +32,9 @@
 <!-- Mobile Menu Overlay -->
 <ul class="mobile-menu" [class.open]="isMobileOpen">
   <li *ngFor="let link of navLinks">
-    <a (click)="navigate(link.sectionId)">{{ link.label }}</a>
+    <a [href]="'/#' + link.sectionId" (click)="closeMobileMenu()">{{ link.label }}</a>
   </li>
   <li>
-    <a class="mobile-menu__cta" (click)="navigate('cta')">Begin Your Journey →</a>
+    <a class="mobile-menu__cta" href="/#cta" (click)="closeMobileMenu()">Begin Your Journey →</a>
   </li>
 </ul>

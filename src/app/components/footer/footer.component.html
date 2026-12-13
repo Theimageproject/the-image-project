@@ -2,11 +2,11 @@
 
 <footer class="footer">
 
-  <span class="footer-logo">The Image Project</span>
+  <a class="footer-logo" href="/">The Image Project</a>
 
   <ul class="footer-links">
     <li *ngFor="let link of footerLinks">
-      <a (click)="navigate(link.sectionId)">{{ link.label }}</a>
+      <a [href]="'/#' + link.sectionId">{{ link.label }}</a>
     </li>
   </ul>
 

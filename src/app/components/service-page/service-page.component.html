@@ -1,0 +1,76 @@
+<article class="service-page">
+  <nav class="page-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/#services">Services</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{ page.title }}</span>
+  </nav>
+
+  <header class="service-page-hero">
+    <div class="service-page-copy">
+      <p class="section-eyebrow">Personal Image Consulting</p>
+      <h1>{{ page.title }}</h1>
+      <p class="service-answer">{{ page.description }}</p>
+      <p class="service-page-note">The session direction and what you will take away are tailored to the goals discussed in your clarity call.</p>
+      <a class="btn-primary" [href]="mailTo">Book a clarity call</a>
+    </div>
+    <img class="service-page-image" [src]="page.image"
+      [alt]="page.imageAlt" fetchpriority="high" decoding="async">
+  </header>
+
+  <section class="service-page-section">
+    <p class="section-eyebrow">The service</p>
+    <h2>What the service focuses on</h2>
+    <div class="service-detail-grid">
+      <section class="service-detail-card" *ngFor="let section of page.data">
+        <ng-container *ngIf="section.secname"><h3>{{ section.secname }}</h3></ng-container>
+        <div class="service-detail-block" *ngFor="let item of section.secbody">
+          <h3>{{ item.heading }}</h3>
+          <p *ngIf="item.body">{{ item.body }}</p>
+          <ul *ngIf="item.items?.length">
+            <li *ngFor="let outcome of item.items">{{ outcome }}</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <p class="service-page-note">Format, timing, and fees are confirmed directly before booking. Use the clarity call to discuss your requirements.</p>
+  </section>
+
+  <section class="service-page-section service-process" aria-labelledby="service-process-title">
+    <p class="section-eyebrow">How it works</p>
+    <h2 id="service-process-title">A clear, thoughtful process</h2>
+    <ol>
+      <li *ngFor="let step of processSteps">
+        <h3>{{ step.name }}</h3>
+        <p>{{ step.desc }}</p>
+      </li>
+    </ol>
+    <p class="service-page-note">Service-specific preparation, session duration, and delivery format are confirmed in the clarity call.</p>
+  </section>
+
+  <section class="service-page-section service-faq" aria-labelledby="faq-title">
+    <p class="section-eyebrow">Common questions</p>
+    <h2 id="faq-title">Questions about {{ page.title }}</h2>
+    <div class="service-faq-item" *ngFor="let faq of faqs">
+      <h3>{{ faq.question }}</h3>
+      <p>{{ faq.answer }}</p>
+    </div>
+  </section>
+
+  <section class="service-founder-line">
+    <p>Created and led by <a href="/dr-meghana-muralidharan/">Dr. Meghana Muralidharan</a>, Image Consultant and Personal Colour Analyst.</p>
+  </section>
+
+  <section class="service-page-section related-services" aria-labelledby="related-title">
+    <p class="section-eyebrow">Explore further</p>
+    <h2 id="related-title">Related services</h2>
+    <ul>
+      <li *ngFor="let related of relatedServices"><a [href]="'/' + related.slug + '/'">{{ related.title }}</a></li>
+    </ul>
+  </section>
+
+  <section class="service-page-cta">
+    <h2>Start with a clarity call</h2>
+    <p>Talk through your goals and get a clear direction for your next step.</p>
+    <a class="btn-light" [href]="mailTo">Book a clarity call</a>
+  </section>
+</article>
