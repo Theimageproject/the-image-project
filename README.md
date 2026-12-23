@@ -1,45 +1,40 @@
 # The Image Project
 
-Angular 17 website for The Image Project, with prerendered homepage, founder profile and service pages.
+Angular 22 website rendered in the browser. The production build is a static site.
+
+The newsletter uses the existing [Google Apps Script deployment](integrations/google-apps-script/README.md).
+
+## Brand partners gallery
+
+The Brand Partners tab displays non-clickable logos. With no API key, `npm start` and `npm run build` refresh `src/assets/images/brand-logos.json` from the public Drive folder using `integrations/sync-brand-logos.mjs`. Keep the folder public and commit the snapshot for offline builds. Restart or rebuild after changing the folder. The sync uses Drive’s public HTML and falls back to the saved snapshot if the listing is unavailable.
+
+The optional restricted browser key in `src/app/services/b2b-story-images.service.ts` enables live Drive API loading with IndexedDB caching. Keep both folder IDs in sync if changing folders.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm start
 ```
 
-`npm start` creates responsive image files and serves the app through Angular SSR at `http://localhost:4200`.
+`npm start` runs Angular's development server at `http://localhost:4200`.
 
-## Build for Netlify
+## Build
 
 ```bash
 npm run build
 ```
 
-The build optimizes the source images and prerenders all routes into `dist/the-image-project/browser`. Netlify is configured in `netlify.toml` to publish that folder. No Node server is required for the deployed prerendered pages.
+The entry point is `dist/the-image-project/index.html`. Publish the contents of this folder together.
 
 ## Routes
 
-- `/` — homepage
-- `/dr-meghana-muralidharan/` — founder profile
-- `/korean-personal-colour-analysis/`
-- `/body-shape-assessment/`
-- `/face-shape-evaluation/`
-- `/power-dressing/`
-- `/presence-and-image-edit/`
-- `/signature-style-discovery/`
-- `/style-reset/`
-- `/personal-styling-and-event-shopping/`
-- `/the-wedding-edit/`
-- `/corporate-image-workshops/`
-
-Routes and prerender list are in `src/app/app.routes.ts` and `angular.json`. Service copy and original images are in `src/assets/data` and `src/assets/images`.
+Angular handles routes and legacy service links in `src/app/app.routes.ts`. For direct visits and refreshes, the static host must serve `index.html` for application routes. Service copy and optimized images are in `src/assets/data` and `src/assets/images`.
 
 ## Images and fonts
 
-`npm run optimize:images` creates WebP and AVIF responsive variants in `public/img` from the originals in `src/assets/images`. The site uses self-hosted Cormorant Garamond and Jost fonts from Fontsource packages.
+Store ready-to-publish WebP files in `src/assets/images/`. Angular copies them to `/img/` unchanged. Optimize new images before committing them. The site uses self-hosted Cormorant Garamond and Jost fonts from Fontsource packages.
 
-## Crawl and accessibility files
+## Search and link previews
 
-`public/robots.txt` and `public/sitemap.xml` are published at the site root. The homepage and service pages include canonical and Open Graph metadata, and structured data is generated from confirmed on-site facts. Reveal animations are browser-only so prerendered text remains visible to crawlers and users.
+`src/assets/robots.txt` and `src/assets/sitemap.xml` are published at the site root. Angular updates page content and metadata at runtime. Crawlers that skip JavaScript see only the shared HTML and its default metadata.

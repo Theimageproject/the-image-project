@@ -1,20 +1,23 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, Renderer2, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { services } from '../../../assets/data/services';
-import { steps } from '../../../assets/data/steps';
-import { createClarityCallMailto } from '../../services/clarity-call-email';
+import { servicePageContent, type ServicePageContent } from '../../../assets/data/service-page-content';
+import {
+  createB2BEnquiryMailto,
+  createServiceEnquiryMailto,
+  type ServiceEnquiryDraftKey,
+} from '../../services/clarity-call-email';
 
 interface ServicePageData {
   slug: string;
   title: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
   image: string;
   imageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
-  data: Array<{ secname: string; secbody: Array<{ heading: string; body?: string; items?: string[] }> }>;
+  content?: ServicePageContent;
 }
 
 const CORPORATE_PAGE: ServicePageData = {
@@ -23,22 +26,33 @@ const CORPORATE_PAGE: ServicePageData = {
   description: 'The Image Project offers curated group experiences for brands and corporates. Workshop format and requirements are discussed on request.',
   image: '/img/5.webp',
   imageAlt: 'Image and personal-branding guide displayed on a laptop beside a style board',
-  imageWidth: 900,
-  imageHeight: 900,
-  data: [{ secname: 'For brands and corporates', secbody: [
-    { heading: 'Curated group experiences', body: 'The Image Project offers curated group experiences for brands and corporates. Contact us to discuss your organisation’s goals and the format you have in mind.' },
-  ] }],
 };
 
+const CORPORATE_FAQS = [
+  {
+    question: 'What are corporate image workshops?',
+    answer: 'The Image Project offers curated group experiences for brands and corporate teams. A workshop can be discussed around the organisation’s goals, audience and the kind of experience the group is looking for. The format and requirements are agreed in a conversation before a programme is confirmed.',
+  },
+  {
+    question: 'Can a workshop be tailored to our team?',
+    answer: 'Yes. Start by sharing the team, audience and goals you have in mind. The discussion can shape a relevant workshop outline, then confirm the programme format and requirements with The Image Project before scheduling. That makes the proposal specific to your organisation.',
+  },
+  {
+    question: 'How do we discuss timing, fees and format?',
+    answer: 'Use the clarity call link to describe your organisation’s goals and the group you have in mind. The Image Project can discuss the workshop format and requirements with you. Confirm fees, dates and any arrangements directly before making a booking.',
+  },
+];
+
 @Component({
-  selector: 'app-service-page',
-  templateUrl: './service-page.component.html',
+    selector: 'app-service-page',
+    templateUrl: './service-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ServicePageComponent implements OnInit, OnDestroy {
   page!: ServicePageData;
-  readonly processSteps = steps;
   faqs: Array<{ question: string; answer: string }> = [];
-  relatedServices: ServicePageData[] = [];
+  relatedServices: Pick<ServicePageData, 'slug' | 'title'>[] = [];
   mailTo = '';
   private schemaElement?: HTMLScriptElement;
 
@@ -52,23 +66,32 @@ export class ServicePageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     const slug = this.route.snapshot.data['slug'] as string;
-    const source = services.find((service: any) => service.slug === slug) as any;
+    const source = services.find(service => service.slug === slug);
     this.page = source
       ? {
           slug: source.slug,
-          title: source.pageTitle,
-          description: source.desc,
+          title: source.name,
+          description: servicePageContent[source.slug].directAnswer,
+          seoTitle: source.seoTitle,
+          seoDescription: source.seoDescription,
           image: source.image,
           imageAlt: source.imageAlt,
-          imageWidth: source.imageWidth,
-          imageHeight: source.imageHeight,
-          data: source.data,
+          content: servicePageContent[source.slug],
         }
       : CORPORATE_PAGE;
-    this.mailTo = createClarityCallMailto(this.page.title);
+    this.mailTo = this.page.slug === CORPORATE_PAGE.slug
+      ? createB2BEnquiryMailto('corporate-enquiry')
+      : createServiceEnquiryMailto(this.page.slug as ServiceEnquiryDraftKey);
 
-    this.createFaqs();
-    this.createRelatedServices();
+    this.faqs = this.page.content?.faqs ?? CORPORATE_FAQS;
+    const relatedSlugs = source?.relatedSlugs ?? ['power-dressing-professional-image'];
+    this.relatedServices = relatedSlugs.flatMap(relatedSlug => {
+      if (relatedSlug === CORPORATE_PAGE.slug) {
+        return [{ slug: relatedSlug, title: CORPORATE_PAGE.title }];
+      }
+      const related = services.find(service => service.slug === relatedSlug);
+      return related ? [{ slug: relatedSlug, title: related.name }] : [];
+    });
     this.updateMetadata();
     this.addStructuredData();
   }
@@ -79,42 +102,18 @@ export class ServicePageComponent implements OnInit, OnDestroy {
     }
   }
 
-  private createFaqs(): void {
-    const outcome = this.page.data.flatMap((section) => section.secbody)
-      .find((section) => section.items?.length)?.items?.slice(0, 3).join('; ');
-    this.faqs = [
-      { question: `What is ${this.page.title}?`, answer: this.page.description },
-      { question: `What will I take away from ${this.page.title}?`, answer: outcome || 'The service is shaped around the goals discussed during your clarity call.' },
-      { question: 'What happens during the clarity call?', answer: 'The first step is a conversation about your life, goals, and what you hope to change. It helps define the right direction before a service plan is made.' },
-      { question: 'How do I ask about fees and availability?', answer: 'Use the clarity call link to contact The Image Project. Confirm the fee, timing, and service format directly before booking.' },
-    ];
-  }
-
-  private createRelatedServices(): void {
-    this.relatedServices = (services as any[])
-      .filter((service) => service.slug !== this.page.slug)
-      .slice(0, 3)
-      .map((service) => ({
-        slug: service.slug,
-        title: service.pageTitle,
-        description: service.desc,
-        image: service.image,
-        imageAlt: service.imageAlt,
-        imageWidth: service.imageWidth,
-        imageHeight: service.imageHeight,
-        data: service.data,
-      }));
-  }
-
   private updateMetadata(): void {
     const canonical = `https://www.theimageproject.in/${this.page.slug}/`;
-    const pageTitle = `${this.page.title} | The Image Project`;
-    this.title.setTitle(pageTitle);
-    this.meta.updateTag({ name: 'description', content: this.page.description });
+    const pageTitle = this.page.seoTitle ?? `${this.page.title} | The Image Project`;
+    const description = this.page.seoDescription ?? this.page.description;
+    this.title.setTitle(this.page.title);
+    this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: 'The Image Project' });
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
-    this.meta.updateTag({ property: 'og:description', content: this.page.description });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ name: 'twitter:title', content: pageTitle });
+    this.meta.updateTag({ name: 'twitter:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: canonical });
     this.meta.updateTag({ property: 'og:image', content: `https://www.theimageproject.in${this.page.image}` });
 
@@ -142,18 +141,23 @@ export class ServicePageComponent implements OnInit, OnDestroy {
           url: canonical,
         },
         {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.theimageproject.in/' },
-            { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.theimageproject.in/#services' },
-            { '@type': 'ListItem', position: 3, name: this.page.title, item: canonical },
-          ],
+          '@type': 'FAQPage',
+          '@id': `${canonical}#faq`,
+          mainEntity: this.faqs.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: answer,
+            },
+          })),
         },
       ],
     };
     this.schemaElement = this.renderer.createElement('script');
     this.renderer.setAttribute(this.schemaElement, 'type', 'application/ld+json');
-    this.renderer.setProperty(this.schemaElement, 'textContent', JSON.stringify(payload).replace(/</g, '\\u003c'));
+    const schemaText = JSON.stringify(payload).replace(/</g, '\\u003c');
+    this.renderer.appendChild(this.schemaElement, this.renderer.createText(schemaText));
     this.renderer.appendChild(this.document.head, this.schemaElement);
   }
 }

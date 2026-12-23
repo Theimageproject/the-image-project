@@ -1,10 +1,12 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnInit, Renderer2 } from '@angular/core';
+
+import { Component, Inject, OnInit, Renderer2, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-founder-page',
-  templateUrl: './founder-page.component.html',
+    selector: 'app-founder-page',
+    templateUrl: './founder-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class FounderPageComponent implements OnInit {
   constructor(

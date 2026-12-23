@@ -1,39 +1,67 @@
 // src/app/components/top-nav/top-nav.component.ts
 import {
   Component,
-  OnInit,
-  OnDestroy,
   HostListener,
+  Inject,
+  DOCUMENT,
+  ChangeDetectionStrategy
 } from '@angular/core';
+
+import { Router } from '@angular/router';
+import { Title } from '@angular/platform-browser';
 
 interface NavLink {
   label: string;
-  sectionId: string;
+  path?: string;
+  href?: string;
+  scrollTarget?: string;
 }
 
 @Component({
-  selector: 'app-top-nav',
-  templateUrl: './top-nav.component.html',
-  styleUrls: ['./top-nav.component.css'],
+    selector: 'app-top-nav',
+    templateUrl: './top-nav.component.html',
+    styleUrls: ['./top-nav.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
-export class TopNavComponent implements OnInit, OnDestroy {
+export class TopNavComponent {
 
   isScrolled = false;
   isMobileOpen = false;
 
-  navLinks: NavLink[] = [
-    { label: 'About', sectionId: 'about-brand' },
-    { label: 'Founder', sectionId: 'founder' },
-    { label: 'Services', sectionId: 'services' },
-    { label: 'Process', sectionId: 'process' },
-    { label: 'Stories', sectionId: 'testimonials' },
-    { label: 'Contact', sectionId: 'cta' },
+  private readonly homeNavLinks: NavLink[] = [
+    { label: 'About', href: '/#about-brand' },
+    { label: 'Founder', href: '/#founder' },
+    { label: 'Services', path: '/services/' },
+    { label: 'Stories', path: '/stories/' },
+    { label: 'Contact', href: '#cta', scrollTarget: 'cta' },
   ];
 
-  constructor() { }
+  private readonly pageNavLinks: NavLink[] = [
+    { label: 'Home', path: '/' },
+    { label: 'Services', path: '/services/' },
+    { label: 'Stories', path: '/stories/' },
+    { label: 'Contact', href: '#cta', scrollTarget: 'cta' },
+  ];
 
-  ngOnInit(): void { }
-  ngOnDestroy(): void { }
+  private readonly enquireNavLinks = this.pageNavLinks.filter(link => link.scrollTarget !== 'cta');
+
+  constructor(
+    private readonly router: Router,
+    @Inject(DOCUMENT) private readonly document: Document,
+    private readonly title: Title,
+  ) { }
+
+  get isServicePage(): boolean {
+    return this.router.routerState.snapshot.root.firstChild?.data['servicePage'] === true;
+  }
+
+  get navLinks(): NavLink[] {
+    if (this.isServicePage) return [];
+    const currentPath = this.router.url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+    if (currentPath === '/enquire') return this.enquireNavLinks;
+    return currentPath === '/' ? this.homeNavLinks : this.pageNavLinks;
+  }
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
@@ -55,5 +83,13 @@ export class TopNavComponent implements OnInit, OnDestroy {
 
   toggleMobileMenu(): void {
     this.isMobileOpen = !this.isMobileOpen;
+  }
+
+  scrollToTarget(event: MouseEvent, targetId?: string): void {
+    if (!targetId) return;
+
+    event.preventDefault();
+    this.title.setTitle('Contact');
+    this.document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

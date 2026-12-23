@@ -3,38 +3,52 @@
 <nav class="navbar" [class.scrolled]="isScrolled" aria-label="Primary navigation">
 
   <!-- Brand Logo -->
-  <a class="nav-logo" href="/" aria-label="The Image Project home">
-    <img src="/img/bi.webp" alt="">
+  <a class="nav-logo" routerLink="/" aria-label="The Image Project home">
+    <img src="/img/logo-burgundy.webp" width="610" height="423" alt="">
     The Image Project
   </a>
 
-  <div class="nav-list">
-    <!-- Desktop Navigation Links -->
-    <ul class="nav-links">
-      <li *ngFor="let link of navLinks">
-        <a [href]="'/#' + link.sectionId">{{ link.label }}</a>
-      </li>
-    </ul>
-
-    <!-- Desktop CTA -->
-    <a class="nav-cta" href="/#cta">Begin</a>
-
-    <!-- Hamburger (Mobile) -->
-    <button class="hamburger" (click)="toggleMobileMenu()" aria-label="Toggle menu">
-      <span [class.open]="isMobileOpen"></span>
-      <span [class.open]="isMobileOpen"></span>
-      <span [class.open]="isMobileOpen"></span>
-    </button>
-  </div>
+  @if (!isServicePage) {
+    <div class="nav-list">
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links">
+        @for (link of navLinks; track link) {
+          <li>
+            @if (link.path) {
+              <a [routerLink]="link.path">{{ link.label }}</a>
+            } @else {
+              <a [href]="link.href" (click)="scrollToTarget($event, link.scrollTarget)">{{ link.label }}</a>
+            }
+          </li>
+        }
+      </ul>
+      <!-- Desktop CTA -->
+      <a class="nav-cta" routerLink="/enquire">Enquire</a>
+      <!-- Hamburger (Mobile) -->
+      <button class="hamburger" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+        <span [class.open]="isMobileOpen"></span>
+        <span [class.open]="isMobileOpen"></span>
+        <span [class.open]="isMobileOpen"></span>
+      </button>
+    </div>
+  }
 
 </nav>
 
 <!-- Mobile Menu Overlay -->
-<ul class="mobile-menu" [class.open]="isMobileOpen">
-  <li *ngFor="let link of navLinks">
-    <a [href]="'/#' + link.sectionId" (click)="closeMobileMenu()">{{ link.label }}</a>
-  </li>
-  <li>
-    <a class="mobile-menu__cta" href="/#cta" (click)="closeMobileMenu()">Begin Your Journey →</a>
-  </li>
-</ul>
+@if (!isServicePage) {
+  <ul class="mobile-menu" [class.open]="isMobileOpen">
+    @for (link of navLinks; track link) {
+      <li>
+        @if (link.path) {
+          <a [routerLink]="link.path" (click)="closeMobileMenu()">{{ link.label }}</a>
+        } @else {
+          <a [href]="link.href" (click)="scrollToTarget($event, link.scrollTarget); closeMobileMenu()">{{ link.label }}</a>
+        }
+      </li>
+    }
+    <li>
+      <a class="mobile-menu__cta" routerLink="/enquire" (click)="closeMobileMenu()">Enquire →</a>
+    </li>
+  </ul>
+}

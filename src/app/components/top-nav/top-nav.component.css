@@ -19,7 +19,7 @@
 
 /* Mobile menu CTA item — accent styled */
 .mobile-menu__cta {
-  color:       var(--accent) !important;
+  color:       var(--burgundy) !important;
   font-weight: 400 !important;
   border-bottom: none !important;
   margin-top:  8px;

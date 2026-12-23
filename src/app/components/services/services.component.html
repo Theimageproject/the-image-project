@@ -1,0 +1,52 @@
+<section class="services-section" id="services">
+  <div class="section-header">
+    <div class="section-header-left" appReveal>
+      <span class="section-eyebrow">What We Offer</span>
+      <h2 class="section-title">Our <em>Services</em></h2>
+    </div>
+  </div>
+
+  <div class="service-finder" aria-labelledby="service-finder-title">
+    <header class="service-finder-header">
+      <span class="section-eyebrow">Find Your Starting Point</span>
+      <span aria-hidden="true">|</span>
+      <h3 class="section-eyebrow" id="service-finder-title">Which service do I need?</h3>
+    </header>
+  </div>
+
+  <div class="services-grid">
+    @for (service of services; track service) {
+    <div class="service-card" appReveal>
+      <div class="service-card-header">
+        <span class="service-num">{{ service.num }}</span>
+      </div>
+      <div class="service-card-body">
+        <picture class="service-img">
+          <img [src]="service.image" [attr.width]="service.imageWidth" [attr.height]="service.imageHeight"
+            [alt]="service.imageAlt" loading="lazy" decoding="async">
+        </picture>
+        <h3 class="service-name">
+          {{ service.name }}
+        </h3>
+        <p class="service-desc service-card-goal">{{ service.clientGoal }}</p>
+        <div class="service-card-takeaway">
+          <span>What you leave with</span>
+          <p>{{ service.takeaway }}</p>
+        </div>
+      </div>
+      <div class="service-card-footer">
+        <a class="service-link" [href]="'/' + service.slug + '/'">Explore More</a>
+      </div>
+    </div>
+    }
+  </div>
+
+  <div class="services-corporate">
+    <p class="corporateservice">
+      For brands and corporates, curated group experiences are available on request.
+      <a href="/corporate-image-workshops/">Explore corporate image workshops</a>.
+    </p>
+  </div>
+</section>
+
+<app-plan [embedded]="true"></app-plan>

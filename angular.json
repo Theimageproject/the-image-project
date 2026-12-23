@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/the-image-project/browser",
+            "outputPath": "dist/the-image-project",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": [
@@ -27,7 +27,12 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public",
+                "input": "src/assets/images",
+                "output": "/img/"
+              },
+              {
+                "glob": "{favicon.ico,robots.txt,sitemap.xml}",
+                "input": "src/assets",
                 "output": "/"
               }
             ],
@@ -64,82 +69,44 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "the-image-project:build:production"
+              "buildTarget": "the-image-project:build:production"
             },
             "development": {
-              "browserTarget": "the-image-project:build:development"
+              "buildTarget": "the-image-project:build:development"
             }
           },
           "defaultConfiguration": "development"
-        },
-        "server": {
-          "builder": "@angular-devkit/build-angular:server",
-          "options": {
-            "outputPath": "dist/the-image-project/server",
-            "main": "server.ts",
-            "tsConfig": "tsconfig.server.json"
-          },
-          "configurations": {
-            "production": {
-              "outputHashing": "media"
-            },
-            "development": {
-              "optimization": false,
-              "sourceMap": true,
-              "extractLicenses": false
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve-ssr": {
-          "builder": "@angular-devkit/build-angular:ssr-dev-server",
-          "configurations": {
-            "development": {
-              "browserTarget": "the-image-project:build:development",
-              "serverTarget": "the-image-project:server:development"
-            },
-            "production": {
-              "browserTarget": "the-image-project:build:production",
-              "serverTarget": "the-image-project:server:production"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "prerender": {
-          "builder": "@angular-devkit/build-angular:prerender",
-          "options": {
-            "discoverRoutes": true,
-            "routes": [
-              "/",
-              "/dr-meghana-muralidharan/",
-              "/korean-personal-colour-analysis/",
-              "/body-shape-assessment/",
-              "/face-shape-evaluation/",
-              "/power-dressing/",
-              "/presence-and-image-edit/",
-              "/signature-style-discovery/",
-              "/style-reset/",
-              "/personal-styling-and-event-shopping/",
-              "/the-wedding-edit/",
-              "/corporate-image-workshops/"
-            ]
-          },
-          "configurations": {
-            "production": {
-              "browserTarget": "the-image-project:build:production",
-              "serverTarget": "the-image-project:server:production"
-            },
-            "development": {
-              "browserTarget": "the-image-project:build:development",
-              "serverTarget": "the-image-project:server:development"
-            }
-          },
-          "defaultConfiguration": "production"
         }
       }
     }
   },
   "cli": {
     "analytics": false
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
   }
 }

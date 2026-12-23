@@ -1,0 +1,86 @@
+<section class="cta-section" id="cta" aria-labelledby="cta-title">
+  @if (isEnquirePage || showEnquiries) {
+    <header class="cta-intro" appReveal>
+      <h2 id="cta-title">Let’s Collaborate</h2>
+      <p>Partner with us for brand campaigns and team workshops.</p>
+    </header>
+
+    <div class="cta-enquiries" appReveal>
+      <div class="cta-enquiry">
+        <svg viewBox="0 0 72 52" stroke-width="2.6" aria-hidden="true">
+          <path d="M15 31 3 25 12 7l9 4c5-1 9-1 14 1M57 31l12-6-9-18-9 4-9-1.5c-4-.5-8 1-11 4.5l-6 6c-3 3 1 6 6 3l5-3c3-1 5 0 8 2l12 9c4 3 0 8-4 5l-5-4m5 4c3 3-1 8-5 5l-6-5m5 4c2 4-2 7-6 5l-5-3"/>
+          <g transform="translate(18 31) rotate(-47)">
+            <rect x="-4.5" y="-3" width="9" height="6" rx="3"/>
+            <rect x="-6" y="3" width="12" height="6" rx="3"/>
+            <rect x="-6" y="9" width="12" height="6" rx="3"/>
+            <rect x="-4.5" y="15" width="9" height="6" rx="3"/>
+          </g>
+        </svg>
+        <h3>Brand Collaborations</h3>
+        <p>Let’s create something together.</p>
+        <a class="cta-action" [href]="b2bMailTo" (click)="openMail($event, b2bMailTo, b2bGmailUrl)">
+          Partner With Us
+          <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="cta-enquiry">
+        <svg viewBox="0 0 72 52" stroke-width="2.6" aria-hidden="true">
+          <circle cx="36" cy="14" r="9"/>
+          <circle cx="13" cy="21" r="6.5"/>
+          <circle cx="59" cy="21" r="6.5"/>
+          <path d="M19 46c0-24 34-24 34 0M2 45c0-9 7-14 15-12m38 0c8-2 15 3 15 12"/>
+        </svg>
+        <h3>Corporate Workshops</h3>
+        <p>Team sessions that create impact.</p>
+        <a class="cta-action" [href]="corporateMailTo" (click)="openMail($event, corporateMailTo, corporateGmailUrl)">
+          Enquire
+          <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  } @else {
+    <header class="cta-intro" appReveal>
+      <h2 id="cta-title">Let’s Get Started</h2>
+      <p>One conversation can set the right direction.</p>
+    </header>
+
+    <div class="cta-enquiry cta-booking" appReveal>
+      <svg viewBox="0 0 72 52" stroke-width="2.6" aria-hidden="true">
+        <rect x="15" y="8" width="42" height="41" rx="6"/>
+        <path d="M25 3v10M47 3v10M15 20h42M26 30h.5M36 30h.5M46 30h.5M26 39h.5M36 39h.5M46 39h.5"/>
+      </svg>
+      <h3>Book a Clarity Call</h3>
+      <a class="cta-action" [href]="mailTo" (click)="openMail($event)">
+        Book Now
+        <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M2 12h20m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="cta-newsletter">
+      <svg viewBox="0 0 48 48" stroke-width="2.3" aria-hidden="true">
+        <path d="M8 18H5a3 3 0 0 0-3 3v22a3 3 0 0 0 3 3h38a3 3 0 0 0 3-3V21a3 3 0 0 0-3-3h-3"/>
+        <path d="M8 24V6a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v18M3 20l16 13h10l16-13M16 12h16m-16 6h16m-16 6h9"/>
+      </svg>
+      <div class="cta-newsletter-intro">
+        <h3 id="newsletter-title">Stay in the Loop</h3>
+        <p>Style insights, tips and exclusive updates.</p>
+      </div>
+      <form name="newsletter" aria-labelledby="newsletter-title" (submit)="subscribeToNewsletter($event)">
+        <input type="hidden" name="form-name" value="newsletter">
+        <div hidden>
+          <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label class="visually-hidden" for="newsletter-email">Email address</label>
+        <div class="cta-newsletter-controls">
+          <input id="newsletter-email" type="email" name="email" placeholder="Enter your email"
+            autocomplete="email" required [disabled]="newsletterSubmitting" [value]="newsletterEmail"
+            (input)="updateNewsletterEmail($event)">
+          <button type="submit" [disabled]="newsletterSubmitting || !newsletterEmail.trim()">
+            {{ newsletterSubmitting ? 'Subscribing…' : 'Subscribe' }}
+          </button>
+        </div>
+        <p class="cta-newsletter-status" role="status" aria-live="polite">{{ newsletterMessage }}</p>
+      </form>
+    </div>
+  }
+</section>

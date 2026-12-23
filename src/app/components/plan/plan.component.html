@@ -1,0 +1,24 @@
+<section class="process-section" id="process">
+  <div class="process-intro">
+    <div>
+      <span class="section-eyebrow" appReveal>How It Works</span>
+      <h2 class="section-title" appReveal>
+        A clear,<br><em>thoughtful</em> process.
+      </h2>
+    </div>
+    <p class="process-body" appReveal>
+      We start with intention - your identity, your lifestyle, and your direction, so everything that follows is
+      executed with precision.
+    </p>
+  </div>
+
+  <div class="process-steps">
+    @for (step of steps; track step) {
+    <div class="step" [attr.data-num]="step.num" appReveal>
+      <span class="step-label">{{ step.label }}</span>
+      <h3 class="step-name">{{ step.name }}</h3>
+      <p class="step-desc">{{ step.desc }}</p>
+    </div>
+    }
+  </div>
+</section>
