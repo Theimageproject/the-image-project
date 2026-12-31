@@ -12,6 +12,8 @@
     </p>
   </div>
 
+  <ng-content></ng-content>
+
   <div class="process-steps">
     @for (step of steps; track step) {
     <div class="step" [attr.data-num]="step.num" appReveal>

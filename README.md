@@ -4,11 +4,9 @@ Angular 22 website rendered in the browser. The production build is a static sit
 
 The newsletter uses the existing [Google Apps Script deployment](integrations/google-apps-script/README.md).
 
-## Brand partners gallery
+## Collaborate
 
-The Brand Partners tab displays non-clickable logos. With no API key, `npm start` and `npm run build` refresh `src/assets/images/brand-logos.json` from the public Drive folder using `integrations/sync-brand-logos.mjs`. Keep the folder public and commit the snapshot for offline builds. Restart or rebuild after changing the folder. The sync uses Drive’s public HTML and falls back to the saved snapshot if the listing is unavailable.
-
-The optional restricted browser key in `src/app/services/b2b-story-images.service.ts` enables live Drive API loading with IndexedDB caching. Keep both folder IDs in sync if changing folders.
+The Collaborate page displays partner logos above the enquiry options. `npm start` and `npm run build` sync the public Drive folder using `integrations/sync-brand-logos.mjs`. An empty or unavailable listing keeps the previously saved `src/assets/images/brand-logos.json`.
 
 ## Run locally
 

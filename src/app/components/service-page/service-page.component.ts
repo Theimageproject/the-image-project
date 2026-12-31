@@ -24,8 +24,8 @@ const CORPORATE_PAGE: ServicePageData = {
   slug: 'corporate-image-workshops',
   title: 'Corporate Image Workshops',
   description: 'The Image Project offers curated group experiences for brands and corporates. Workshop format and requirements are discussed on request.',
-  image: '/img/5.webp',
-  imageAlt: 'Image and personal-branding guide displayed on a laptop beside a style board',
+  image: '/img/corporate-workshop.png',
+  imageAlt: 'Corporate workshop room with a presentation screen and an agenda on a flip chart',
 };
 
 const CORPORATE_FAQS = [
@@ -39,7 +39,7 @@ const CORPORATE_FAQS = [
   },
   {
     question: 'How do we discuss timing, fees and format?',
-    answer: 'Use the clarity call link to describe your organisation’s goals and the group you have in mind. The Image Project can discuss the workshop format and requirements with you. Confirm fees, dates and any arrangements directly before making a booking.',
+    answer: 'Use the “Book Corporate Image Workshop” link to describe your organisation’s goals and the group you have in mind. The Image Project can discuss the workshop format and requirements with you. Confirm fees, dates and any arrangements directly before making a booking.',
   },
 ];
 
@@ -52,7 +52,7 @@ const CORPORATE_FAQS = [
 export class ServicePageComponent implements OnInit, OnDestroy {
   page!: ServicePageData;
   faqs: Array<{ question: string; answer: string }> = [];
-  relatedServices: Pick<ServicePageData, 'slug' | 'title'>[] = [];
+  readonly corporateRelatedService = services.find(service => service.slug === 'power-dressing-professional-image');
   mailTo = '';
   private schemaElement?: HTMLScriptElement;
 
@@ -63,6 +63,7 @@ export class ServicePageComponent implements OnInit, OnDestroy {
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
+  get fromCollaborate(): boolean { return this.route.snapshot.queryParamMap.get('from') === 'collaborate'; }
 
   ngOnInit(): void {
     const slug = this.route.snapshot.data['slug'] as string;
@@ -84,14 +85,6 @@ export class ServicePageComponent implements OnInit, OnDestroy {
       : createServiceEnquiryMailto(this.page.slug as ServiceEnquiryDraftKey);
 
     this.faqs = this.page.content?.faqs ?? CORPORATE_FAQS;
-    const relatedSlugs = source?.relatedSlugs ?? ['power-dressing-professional-image'];
-    this.relatedServices = relatedSlugs.flatMap(relatedSlug => {
-      if (relatedSlug === CORPORATE_PAGE.slug) {
-        return [{ slug: relatedSlug, title: CORPORATE_PAGE.title }];
-      }
-      const related = services.find(service => service.slug === relatedSlug);
-      return related ? [{ slug: relatedSlug, title: related.name }] : [];
-    });
     this.updateMetadata();
     this.addStructuredData();
   }

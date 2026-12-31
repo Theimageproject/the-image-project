@@ -1,6 +1,5 @@
 // src/app/app.component.ts
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { ContactComponent } from './components/contact/contact.component';
 import { Router } from '@angular/router';
 import { ApiLoadingService } from './services/api-loading.service';
 
@@ -11,8 +10,8 @@ import { ApiLoadingService } from './services/api-loading.service';
     <app-top-nav></app-top-nav>
     <main id="main">
       <router-outlet></router-outlet>
-      @if (showSharedContact) {
-        <app-contact></app-contact>
+      @if (!pageData?.['servicePage']) {
+        <app-contact [showEnquiries]="pageData?.['showEnquiries'] === true"></app-contact>
       }
     </main>
     <app-footer></app-footer>
@@ -35,8 +34,7 @@ export class AppComponent {
     public readonly apiLoading: ApiLoadingService,
   ) {}
 
-  get showSharedContact(): boolean {
-    const page = this.router.routerState.snapshot.root.firstChild;
-    return page?.component !== ContactComponent && page?.data['servicePage'] !== true && !page?.data['ownsContact'];
+  get pageData() {
+    return this.router.routerState.snapshot.root.firstChild?.data;
   }
 }

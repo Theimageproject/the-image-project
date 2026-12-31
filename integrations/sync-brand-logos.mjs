@@ -1,6 +1,6 @@
 import { access, writeFile } from 'node:fs/promises';
 
-const folder = '1y3YV9ajp918rKFu7ynwLgpFkMRYdHi4U';
+const folder = '1J6ysAa7SCV_CC1RzUOobWfKdkCiSIYDO';
 const output = new URL('../src/assets/images/brand-logos.json', import.meta.url);
 
 async function download(url) {
@@ -18,15 +18,16 @@ async function sync() {
     const id = entry.match(/id="entry-([\w-]+)"/)?.[1];
     const name = entry.match(/class="flip-entry-title">([^<]+)/)?.[1];
     if (!name || !/\.(svg|png|jpe?g|webp|gif|avif)$/i.test(name)) continue;
-    const thumbnail = entry.match(/class="flip-entry-thumb"><img src="(https:\/\/lh3\.googleusercontent\.com\/[^"]+)"/)?.[1];
-    if (!id || !thumbnail) throw new Error('Missing Drive thumbnail');
-    const image = await download(thumbnail.replace(/=s\d+$/, '=s480'));
+    if (!id) throw new Error('Missing Drive file ID');
+    // Drive's JPEG previews flatten transparent backgrounds to black.
+    const image = await download(`https://drive.usercontent.google.com/download?id=${id}&export=download`);
     const type = image.headers.get('content-type')?.split(';')[0];
-    if (!/^image\/(png|jpeg|webp|gif|avif)$/.test(type)) throw new Error('Invalid Drive thumbnail');
+    if (!/^image\/(png|jpeg|webp|gif|avif|svg\+xml)$/.test(type)) throw new Error('Invalid Drive image');
     const data = Buffer.from(await image.arrayBuffer()).toString('base64');
     const alt = name.replace(/\.[^.]+$/, '').replaceAll('_', ' ').replaceAll('&amp;', '&');
     logos.push({ id, alt, src: `data:${type};base64,${data}` });
   }
+  if (!logos.length) throw new Error('Drive returned no usable logos');
   await writeFile(output, JSON.stringify(logos));
   console.log(`Synced ${logos.length} brand logos.`);
 }

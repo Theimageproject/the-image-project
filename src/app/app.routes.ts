@@ -1,4 +1,4 @@
-import { ContactComponent } from './components/contact/contact.component';
+import { CollaborateComponent } from './components/collaborate/collaborate.component';
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { FounderPageComponent } from './components/founder-page/founder-page.component';
@@ -12,15 +12,14 @@ export const appRoutes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'services', component: ServicesComponent },
   { path: 'process', component: PlanComponent },
-  { path: 'stories', component: TestimonialsComponent, data: { ownsContact: true } },
-  { path: 'enquire', component: ContactComponent },
+  { path: 'stories', component: TestimonialsComponent },
+  { path: 'enquire', component: CollaborateComponent, data: { showEnquiries: true } },
   { path: 'dr-meghana-muralidharan', component: FounderPageComponent },
   { path: 'korean-colour-analysis', component: ServicePageComponent, data: { slug: 'korean-colour-analysis', servicePage: true } },
   { path: 'body-shape-analysis', component: ServicePageComponent, data: { slug: 'body-shape-analysis', servicePage: true } },
   { path: 'face-shape-analysis', component: ServicePageComponent, data: { slug: 'face-shape-analysis', servicePage: true } },
   { path: 'power-dressing-professional-image', component: ServicePageComponent, data: { slug: 'power-dressing-professional-image', servicePage: true } },
-  { path: 'image-consultant', component: ServicePageComponent, data: { slug: 'image-consultant', servicePage: true } },
-  { path: 'find-your-personal-style', component: ServicePageComponent, data: { slug: 'find-your-personal-style', servicePage: true } },
+  { path: 'the-signature-360', component: ServicePageComponent, data: { slug: 'the-signature-360', servicePage: true } },
   { path: 'wardrobe-audit-style-reset', component: ServicePageComponent, data: { slug: 'wardrobe-audit-style-reset', servicePage: true } },
   { path: 'event-styling', component: ServicePageComponent, data: { slug: 'event-styling', servicePage: true } },
   { path: 'personal-shopper', component: ServicePageComponent, data: { slug: 'personal-shopper', servicePage: true } },
@@ -30,8 +29,10 @@ export const appRoutes: Routes = [
   { path: 'body-shape-assessment', redirectTo: '/body-shape-analysis', pathMatch: 'full' },
   { path: 'face-shape-evaluation', redirectTo: '/face-shape-analysis', pathMatch: 'full' },
   { path: 'power-dressing', redirectTo: '/power-dressing-professional-image', pathMatch: 'full' },
-  { path: 'presence-and-image-edit', redirectTo: '/image-consultant', pathMatch: 'full' },
-  { path: 'signature-style-discovery', redirectTo: '/find-your-personal-style', pathMatch: 'full' },
+  { path: 'image-consultant', redirectTo: '/the-signature-360', pathMatch: 'full' },
+  { path: 'find-your-personal-style', redirectTo: '/wardrobe-audit-style-reset', pathMatch: 'full' },
+  { path: 'presence-and-image-edit', redirectTo: '/the-signature-360', pathMatch: 'full' },
+  { path: 'signature-style-discovery', redirectTo: '/wardrobe-audit-style-reset', pathMatch: 'full' },
   { path: 'style-reset', redirectTo: '/wardrobe-audit-style-reset', pathMatch: 'full' },
   { path: 'personal-styling-and-event-shopping', redirectTo: '/services', pathMatch: 'full' },
   { path: 'the-wedding-edit', redirectTo: '/bridal-styling', pathMatch: 'full' },

@@ -1,13 +1,13 @@
 <article class="service-page">
-  <nav aria-label="Breadcrumb" class="service-breadcrumbs">
+  @if (fromCollaborate) { <a routerLink="/enquire" style="display: inline-block; margin-bottom: 2.625rem; color: var(--accent-text); font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.2em">← Back to Collaborate</a> } @else { <nav aria-label="Breadcrumb" class="service-breadcrumbs">
     <ol>
       <li><a routerLink="/">Home</a></li>
       <li><a routerLink="/services">Services</a></li>
       <li aria-current="page">{{ page.title }}</li>
     </ol>
-  </nav>
+  </nav> }
 
-  <header class="service-page-hero">
+  <header #hero class="service-page-hero">
     <div class="service-page-copy">
       @if (!page.content) { <p class="section-eyebrow">Personal Image Consulting</p> }
       <h1>{{ page.title }}</h1>
@@ -20,7 +20,11 @@
       } @else {
         <p class="service-answer">{{ page.description }}</p>
       }
-      <a class="btn-primary" [href]="mailTo">{{ page.content?.button ?? ('Book ' + page.title) }}</a>
+      <div class="service-page-actions">
+        <a class="btn-primary" [href]="mailTo">Book a Session</a>
+        <button type="button" class="btn-primary service-know-more"
+          (click)="hero.nextElementSibling?.scrollIntoView()">Know More</button>
+      </div>
     </div>
     <img class="service-page-image" [src]="page.image"
       [alt]="page.imageAlt" fetchpriority="high" decoding="async">
@@ -36,16 +40,19 @@
             <p>{{ fact.value }}</p>
           </article>
         }
-        @if (relatedServices.length) {
-          <article class="service-quick-fact service-quick-fact-links">
-            <h3>{{ content.pairLabel }}</h3>
-            <p>
-              @for (related of relatedServices; track related.slug) {
-                <a [href]="'/' + related.slug + '/'">{{ related.title }}</a>{{ $last ? content.pairSuffix : ($index === relatedServices.length - 2 ? content.pairSeparator : ', ') }}
+        <article class="service-quick-fact service-quick-fact-links">
+          <h3>{{ content.pairLabel }}</h3>
+          <p>
+            @for (item of content.pairs; track item.title) {
+              @if (item.slug) {
+                <a [href]="'/' + item.slug + '/'">{{ item.title }}</a>
+              } @else {
+                {{ item.title }}
               }
-            </p>
-          </article>
-        }
+              {{ $last ? content.pairSuffix : ', ' }}
+            }
+          </p>
+        </article>
       </div>
     </section>
 
@@ -120,9 +127,7 @@
       <h2>What the service focuses on</h2>
       <div class="service-detail-grid">
         <section class="service-detail-card">
-          <h3>For brands and corporates</h3>
-          <h3>Curated group experiences</h3>
-          <p>The Image Project offers curated group experiences for brands and corporates. Contact us to discuss your organisation’s goals and the format you have in mind.</p>
+          <p>We offer engaging, thoughtfully curated workshops for brands and corporate teams, designed to bring personal style, colour and image consulting together through meaningful group experiences.</p>
         </section>
       </div>
       <p class="service-page-note">Format, timing, and fees are confirmed directly before booking. Use the clarity call to discuss your requirements.</p>
@@ -135,29 +140,20 @@
     @for (faq of faqs; track faq.question) {
       <div class="service-faq-item">
         <h3>{{ faq.question }}</h3>
-        <p>{{ faq.answer }}</p>
+        @for (paragraph of faq.answer.split('\n'); track $index) {
+          <p>{{ paragraph }}</p>
+        }
       </div>
     }
   </section>
 
-  @if (!page.content && relatedServices.length) {
+  @if (!page.content && corporateRelatedService; as related) {
     <section class="service-page-section related-services" aria-labelledby="related-title">
       <p class="section-eyebrow">Explore further</p>
       <h2 id="related-title">Related services</h2>
       <ul>
-        @for (related of relatedServices; track related.slug) {
-          <li><a [href]="'/' + related.slug + '/'">{{ related.title }}</a></li>
-        }
+        <li><a [href]="'/' + related.slug + '/'">{{ related.name }}</a></li>
       </ul>
-    </section>
-  }
-
-  @if (page.content; as content) {
-    <section class="service-page-cta">
-      <h2>{{ content.bookingLine }}</h2>
-      <p>{{ content.bookingText }}</p>
-      <p>{{ content.bookingPrompt }}</p>
-      <a class="btn-light" [href]="mailTo">{{ content.button }}</a>
     </section>
   }
 </article>

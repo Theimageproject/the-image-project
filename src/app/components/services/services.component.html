@@ -6,13 +6,7 @@
     </div>
   </div>
 
-  <div class="service-finder" aria-labelledby="service-finder-title">
-    <header class="service-finder-header">
-      <span class="section-eyebrow">Find Your Starting Point</span>
-      <span aria-hidden="true">|</span>
-      <h3 class="section-eyebrow" id="service-finder-title">Which service do I need?</h3>
-    </header>
-  </div>
+  <h3 class="section-eyebrow service-finder">Find Your Starting Point</h3>
 
   <div class="services-grid">
     @for (service of services; track service) {
@@ -21,9 +15,10 @@
         <span class="service-num">{{ service.num }}</span>
       </div>
       <div class="service-card-body">
+        @let photo = 'cardImage' in service ? service.cardImage : service;
         <picture class="service-img">
-          <img [src]="service.image" [attr.width]="service.imageWidth" [attr.height]="service.imageHeight"
-            [alt]="service.imageAlt" loading="lazy" decoding="async">
+          <img [src]="photo.image" [attr.width]="service.imageWidth" [attr.height]="service.imageHeight"
+            [alt]="photo.imageAlt" loading="lazy" decoding="async">
         </picture>
         <h3 class="service-name">
           {{ service.name }}
@@ -49,4 +44,9 @@
   </div>
 </section>
 
-<app-plan [embedded]="true"></app-plan>
+<app-plan [embedded]="true">
+  <section class="services-clarity-call" aria-labelledby="clarity-call-heading">
+    <h3 class="section-eyebrow" id="clarity-call-heading">Which service do I need?</h3>
+    <a class="btn-primary" [href]="clarityCallMailto">Book a Clarity Call</a>
+  </section>
+</app-plan>

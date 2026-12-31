@@ -1,7 +1,9 @@
 // src/app/components/top-nav/top-nav.component.ts
 import {
   Component,
+  ElementRef,
   HostListener,
+  ViewChild,
   Inject,
   DOCUMENT,
   ChangeDetectionStrategy
@@ -25,6 +27,7 @@ interface NavLink {
     standalone: false
 })
 export class TopNavComponent {
+  @ViewChild('menuToggle') private menuToggle?: ElementRef<HTMLButtonElement>;
 
   isScrolled = false;
   isMobileOpen = false;
@@ -75,6 +78,13 @@ export class TopNavComponent {
     if (this.isMobileOpen && !target.closest('.navbar') && !target.closest('.mobile-menu')) {
       this.isMobileOpen = false;
     }
+  }
+
+  @HostListener('document:keydown.escape')
+  dismissMobileMenu(): void {
+    if (!this.isMobileOpen) return;
+    this.closeMobileMenu();
+    this.menuToggle?.nativeElement.focus();
   }
 
   closeMobileMenu(): void {

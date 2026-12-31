@@ -8,13 +8,10 @@ export interface ServicePageContent {
   directAnswer: string;
   intro: string[];
   pairLabel: string;
-  pairSeparator: string;
+  pairs: Array<{ title: string; slug?: string }>;
   pairSuffix: string;
   edits?: string[][];
   teams?: string;
-  bookingText: string;
-  bookingPrompt: string;
-  button: string;
   quickFacts: Array<{ label: string; value: string }>;
   whoItsFor: string[];
   sessionSteps: Array<{ title: string; description: string }>;
@@ -22,10 +19,9 @@ export interface ServicePageContent {
   deliverables: Array<{ title: string; description: string }>;
   results: Array<{ title: string; description: string }>;
   faqs: ServicePageFaq[];
-  bookingLine: string;
 }
 
-// Source: The Image Project Service Page Content SEO and AEO v3.docx, sections 1–10.
+// Source: The Image Project Service Page Content SEO and AEO v3-2.docx, sections 1–9.
 export const servicePageContent: Record<string, ServicePageContent> = {
   "korean-colour-analysis": {
     "promise": "Discover the colours that were made for you.",
@@ -36,7 +32,7 @@ export const servicePageContent: Record<string, ServicePageContent> = {
     "quickFacts": [
       {
         "label": "Ideal for",
-        "value": "Anyone who wants to wear colour with confidence"
+        "value": "For people unsure which colours complement their skin tone, enhance their natural features and make them look their best."
       },
       {
         "label": "Format",
@@ -48,19 +44,32 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       },
       {
         "label": "You receive",
-        "value": "Your colour season, personal palette, metal and makeup guidance, and a digital colour guide."
+        "value": "Your colour season, personal palette, accessories and makeup guidance, and a digital colour passport."
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
+    "pairs": [
+      {
+        "title": "Body Shape Assessment",
+        "slug": "body-shape-analysis"
+      },
+      {
+        "title": "Face Shape Evaluation",
+        "slug": "face-shape-analysis"
+      },
+      {
+        "title": "The Wedding Edit",
+        "slug": "bridal-styling"
+      }
+    ],
     "pairSuffix": ".",
     "whoItsFor": [
-      "Some colours make you glow; others make you look tired.",
-      "You own clothes you love but rarely wear.",
-      "You’re unsure whether gold, silver or rose gold suits you.",
-      "Makeup and grooming choices feel like trial and error.",
-      "You’re planning a wedding, photoshoot or wardrobe refresh.",
-      "You default to black, white and grey."
+      "Unsure which clothing colours complement your skin tone and enhance your appearance.",
+      "Own clothes you love but struggle to style or wear confidently.",
+      "Unsure whether gold, silver or rose gold jewellery suits your colouring.",
+      "Find it difficult to choose flattering makeup shades and grooming tones.",
+      "Planning a wedding, photoshoot or wardrobe refresh and need a cohesive personal style.",
+      "Rely on black, white and neutral shades because choosing colours feels overwhelming."
     ],
     "sessionSteps": [
       {
@@ -150,22 +159,18 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Can I share my colour guide with my designer or jeweller?",
         "answer": "Yes. Many clients share their digital colour guide with their designer, tailor, jeweller or makeup artist, so every piece is made in their best shades."
       }
-    ],
-    "bookingLine": "Find your colours.",
-    "bookingText": "Book your Korean colour analysis in Hyderabad or online.",
-    "bookingPrompt": "Book your Korean Colour Analysis.",
-    "button": "Book a session"
+    ]
   },
   "body-shape-analysis": {
     "promise": "Clothes that fit the way they should.",
-    "directAnswer": "A body shape assessment studies your proportions, bone structure and scale to find the cuts, lengths and silhouettes that balance your frame. It is about proportion and fit, never weight or size.",
+    "directAnswer": "A body shape assessment studies your proportions, bone structure and scale to find the cuts, lengths and silhouettes that balance your frame. It is about flattering your proportions and overall fit.",
     "intro": [
-      "You leave with a personal fit guide for shopping, tailoring and designer pieces."
+      "You leave with a Body Shape guide for shopping, tailoring and designer pieces."
     ],
     "quickFacts": [
       {
         "label": "Ideal for",
-        "value": "Anyone whose clothes look better on the hanger than on them."
+        "value": "Ideal for people who struggle to find clothes that fit well, flatter their body shape and reflect their personal style."
       },
       {
         "label": "Format",
@@ -181,14 +186,27 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
+    "pairs": [
+      {
+        "title": "Korean Colour Analysis",
+        "slug": "korean-colour-analysis"
+      },
+      {
+        "title": "Personal Shopping",
+        "slug": "personal-shopper"
+      },
+      {
+        "title": "Style Reset",
+        "slug": "wardrobe-audit-style-reset"
+      }
+    ],
     "pairSuffix": ".",
     "whoItsFor": [
-      "Clothes that suit others never sit right on you.",
-      "You’re unsure which lengths, necklines or collars suit you.",
-      "New pieces often need alterations or returns.",
-      "Your body has changed and your old rules no longer work.",
-      "You want to look taller, leaner or more balanced."
+      "Struggle to find clothing styles and silhouettes that complement your body shape.",
+      "Unsure which hemlines, necklines and collars flatter your proportions.",
+      "Often find that new clothes require alterations to achieve the right fit.",
+      "Experiencing body changes and unsure which styles suit you now.",
+      "Want to create a taller, leaner and more balanced silhouette."
     ],
     "sessionSteps": [
       {
@@ -270,22 +288,18 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Can I share my fit guide with my tailor or designer?",
         "answer": "Yes. Your guide gives your tailor or designer clear direction on cuts, lengths and proportions for every bespoke piece."
       }
-    ],
-    "bookingLine": "Find your silhouettes.",
-    "bookingText": "Book your body shape analysis in Hyderabad or online.",
-    "bookingPrompt": "Book your Body Shape Assessment.",
-    "button": "Book a session"
+    ]
   },
   "face-shape-analysis": {
     "promise": "Frame your face with intention.",
     "directAnswer": "A face shape evaluation maps the shape, proportions and features of your face to find the haircuts, eyewear, jewellery and necklines that suit you best.",
     "intro": [
-      "You leave with a clear brief for your hairstylist, barber, optician and jeweller."
+      "Walk away with personalised recommendations for your neckline, hairstyle, eyewear and jewellery."
     ],
     "quickFacts": [
       {
         "label": "Ideal for",
-        "value": "A new haircut, new eyewear or jewellery for an occasion."
+        "value": "People unsure which hairstyles, eyewear, necklines and accessories best complement their face shape."
       },
       {
         "label": "Format",
@@ -301,13 +315,26 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
-    "pairSuffix": ".",
+    "pairs": [
+      {
+        "title": "Korean Colour Analysis",
+        "slug": "korean-colour-analysis"
+      },
+      {
+        "title": "The Wedding Edit",
+        "slug": "bridal-styling"
+      },
+      {
+        "title": "Body Shape Assessment",
+        "slug": "body-shape-analysis"
+      }
+    ],
+    "pairSuffix": "",
     "whoItsFor": [
       "Haircuts look great in photos but not on you.",
       "Choosing frames feels overwhelming.",
       "Some earrings make your face look wider or busier.",
-      "You’re planning a wedding look or professional portrait."
+      "You are planning a wedding look or professional portrait."
     ],
     "sessionSteps": [
       {
@@ -320,7 +347,7 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       },
       {
         "title": "Testing",
-        "description": "Frames, earrings, collars and necklines, tried on you."
+        "description": "Frames, earrings, collars and necklines, recommended for you"
       }
     ],
     "deliverablesIntro": "Every detail around your face, chosen to work together.",
@@ -385,22 +412,18 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Can you advise on fine jewellery and eyewear?",
         "answer": "Yes. Clients often use their evaluation to choose fine jewellery and eyewear with confidence before making a significant purchase."
       }
-    ],
-    "bookingLine": "Choose every detail with confidence.",
-    "bookingText": "Book your face shape analysis in Hyderabad or online.",
-    "bookingPrompt": "Book your Face Shape Evaluation.",
-    "button": "Book a session"
+    ]
   },
   "power-dressing-professional-image": {
     "promise": "Presence that speaks before you do.",
-    "directAnswer": "Power dressing is professional image consulting that aligns your wardrobe with your role, industry and ambition. It covers meetings, presentations, video calls and portraits, in western and Indian formal wear.",
+    "directAnswer": "Power dressing is a professional image transformation that aligns your wardrobe with your role, industry and ambition. It covers meetings, presentations, video calls and portraits, in western and Indian formal wear.",
     "intro": [
-      "You leave with a workwear strategy that makes every important day effortless."
+      "You leave with a workwear strategy that creates an impact for you"
     ],
     "quickFacts": [
       {
         "label": "Ideal for",
-        "value": "Leaders, founders, senior professionals and anyone stepping up."
+        "value": "Leaders, founders, senior professionals and anyone who wants to be taken seriously."
       },
       {
         "label": "Format",
@@ -416,13 +439,26 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
+    "pairs": [
+      {
+        "title": "Korean Colour Analysis",
+        "slug": "korean-colour-analysis"
+      },
+      {
+        "title": "Body Shape Assessment",
+        "slug": "body-shape-analysis"
+      },
+      {
+        "title": "Presence & Image Edit",
+        "slug": "the-signature-360"
+      }
+    ],
     "pairSuffix": ".",
     "whoItsFor": [
+      "You want to look polished and create an impact.",
       "You’ve stepped into a bigger role and your wardrobe hasn’t.",
       "You present to boards, clients or investors.",
       "You’re unsure how formal to be in different settings.",
-      "You look polished in person but flat on video.",
       "You’re returning to work after a break."
     ],
     "sessionSteps": [
@@ -436,11 +472,11 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       },
       {
         "title": "Dress-code levels",
-        "description": "From everyday to boardroom, with colours and fabrics for each."
+        "description": "From everyday to boardroom, with colours for each."
       },
       {
         "title": "Outfit formulas",
-        "description": "Repeatable looks, including sarees, structured kurtas and bandhgalas."
+        "description": "Repeatable looks, both Western and Indian."
       }
     ],
     "deliverablesIntro": "A professional wardrobe strategy you can rely on.",
@@ -506,253 +542,168 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Can you style me before key events?",
         "answer": "Yes. Clients often return before board meetings, award ceremonies, conferences or media appearances for a focused styling session."
       }
-    ],
-    "bookingLine": "Dress for where you are headed.",
-    "bookingText": "Book your power dressing consultation in Hyderabad or online.",
-    "bookingPrompt": "Book your Power Dressing session.",
-    "button": "Book a session"
+    ]
   },
-  "image-consultant": {
-    "promise": "One image. Every setting.",
-    "directAnswer": "Presence & Image Edit is our complete image consultation. It combines colour, body shape and face analysis with style direction, wardrobe and grooming, so you present one consistent image at work, socially and online.",
+  "the-signature-360": {
+    "promise": "Our flagship service. Your complete image. Thoughtfully redefined.",
+    "directAnswer": "The Signature 360° Presence & Image Edit is The Image Project's flagship and most comprehensive personal image transformation. It brings every aspect of image consulting together to create one cohesive, personalised image.",
     "intro": [
-      "Everything, considered together, by one image consultant.",
-      "How it differs from Signature Style Discovery: Signature Style Discovery defines how you like to dress. Presence & Image Edit also shapes how others see you, across colour, shape, style, wardrobe and grooming."
+      "From Korean Colour Analysis, body shape and face shape assessment to personal style, every element is carefully considered and connected to create an image that reflects your personality, lifestyle and aspirations.",
+      "Across four to five personalised sessions, we bring all these elements together into one complete transformation, giving you a clear direction for how you look, dress and present yourself.",
+      "Every detail considered. One cohesive image. A complete transformation."
     ],
     "quickFacts": [
       {
         "label": "Ideal for",
-        "value": "Leaders, founders, public figures and creators."
+        "value": "Anyone looking for a complete personal makeover or a fresh approach to their overall image."
       },
       {
         "label": "Format",
-        "value": "In person and online."
+        "value": "Personalised, in-person and online consultations, as applicable."
       },
       {
         "label": "Duration",
-        "value": "Two sessions of around 60 minutes each."
+        "value": "Four to five sessions, approximately 60 minutes each."
       },
       {
         "label": "You receive",
-        "value": "A complete personal image plan."
+        "value": "A comprehensive, personalised Image Blueprint."
       }
     ],
     "pairLabel": "Includes",
-    "pairSeparator": " and ",
+    "pairs": [
+      {
+        "title": "Korean Colour Analysis",
+        "slug": "korean-colour-analysis"
+      },
+      {
+        "title": "Body Shape Assessment",
+        "slug": "body-shape-analysis"
+      },
+      {
+        "title": "Face Shape Evaluation",
+        "slug": "face-shape-analysis"
+      },
+      {
+        "title": "personal style discovery"
+      },
+      {
+        "title": "curated outfit recommendations"
+      }
+    ],
     "pairSuffix": ".",
     "whoItsFor": [
-      "You’re building a personal brand or public profile.",
-      "You’re stepping into leadership or public speaking.",
-      "Your work, social and online image feel inconsistent.",
-      "You want one expert to look at everything."
+      "You want a complete makeover but don't know where to begin.",
+      "You're ready for a fresh personal style and overall image.",
+      "You're unsure what colours, clothing styles, hairstyles and makeup complement you.",
+      "Your appearance no longer reflects your personality, lifestyle or aspirations.",
+      "You want expert guidance across fashion, styling, hair, makeup and grooming.",
+      "You want every aspect of your appearance to work together cohesively."
     ],
     "sessionSteps": [
       {
-        "title": "Image goals",
-        "description": "How you want to be seen, by whom and where."
+        "title": "Personal image discovery",
+        "description": "Understand your lifestyle, personality, aspirations, preferences and how you want to be perceived."
       },
       {
-        "title": "Analysis",
-        "description": "Your colour, body shape and face shape."
+        "title": "Personal analysis",
+        "description": "Korean Colour Analysis, body shape assessment and face shape evaluation to establish your styling foundation."
       },
       {
-        "title": "Image review",
-        "description": "Wardrobe, grooming, photographs and on-camera presence."
+        "title": "Personal style development",
+        "description": "Define your signature style, preferred aesthetics, clothing direction and the overall image you want to create."
       },
       {
-        "title": "Image plan",
-        "description": "Style direction, wardrobe priorities and grooming."
+        "title": "Complete image makeover",
+        "description": "Curate recommendations for your wardrobe, outfits, hairstyles, makeup, accessories and grooming to bring your new image together."
+      },
+      {
+        "title": "Your image blueprint",
+        "description": "Consolidate every aspect of your transformation into one personalised guide with practical recommendations for shopping, styling and maintaining your new image."
       }
     ],
-    "deliverablesIntro": "Every part of your image, in one clear plan.",
+    "deliverablesIntro": "A complete personal image guide, with every element working together.",
     "deliverables": [
       {
-        "title": "Image brief",
-        "description": "Three to five words for the impression you create."
+        "title": "Personal Colour Guide",
+        "description": "Your most flattering colours, palettes and combinations."
       },
       {
-        "title": "Colour, body and face guides",
-        "description": "Your styling foundation."
+        "title": "Body & Face Shape Guides",
+        "description": "Clothing silhouettes, hairstyles and styling recommendations."
       },
       {
-        "title": "Style direction",
-        "description": "For work, social and occasion wear."
+        "title": "Signature Style Direction",
+        "description": "A defined personal aesthetic aligned with your personality and aspirations."
       },
       {
-        "title": "Wardrobe priorities",
-        "description": "What to keep, add and when."
+        "title": "Wardrobe & Outfit Guidance",
+        "description": "Recommendations for everyday, work, social and occasion wear."
       },
       {
-        "title": "Grooming direction",
-        "description": "Hair, brows, facial hair and makeup."
+        "title": "Hair & Makeup Direction",
+        "description": "Personalised hairstyle, makeup and grooming recommendations."
       },
       {
-        "title": "Photo and camera guide",
-        "description": "For portraits, LinkedIn and social media."
+        "title": "Complete Image Blueprint",
+        "description": "One consolidated reference bringing together every aspect of your transformation."
       }
     ],
     "results": [
       {
-        "title": "A recognisable image.",
-        "description": "The same strong impression everywhere."
+        "title": "A complete transformation.",
+        "description": "Every element of your appearance works together."
       },
       {
-        "title": "Every choice has a reference.",
-        "description": "Dressing, grooming and shopping follow one plan."
+        "title": "A style that reflects you.",
+        "description": "Aligned with your personality, lifestyle and aspirations."
       },
       {
-        "title": "Your image matches your ambition.",
-        "description": "Online and in person."
+        "title": "Confidence in every choice.",
+        "description": "Know what colours, clothes, hairstyles and makeup work for you."
+      },
+      {
+        "title": "A cohesive personal image.",
+        "description": "One clear direction across your appearance and presentation."
       }
     ],
     "faqs": [
       {
-        "question": "What does an image consultant do?",
-        "answer": "An image consultant studies your colouring, proportions, features, lifestyle and goals, then builds a plan for wardrobe, grooming and presentation, so how you look matches how you want to be seen."
+        "question": "What is a complete personal image makeover?",
+        "answer": "A complete personal image makeover goes beyond clothing and styling. It brings together colour analysis, body shape assessment, face shape evaluation, personal style, wardrobe, hairstyles, makeup and grooming to create a cohesive image that reflects who you are."
       },
       {
-        "question": "How is an image consultant different from a stylist?",
-        "answer": "A stylist puts outfits together. An image consultant explains why colours, cuts and details work for you, so you choose well long after the session."
+        "question": "What does a 360° image consultant do?",
+        "answer": "A 360° image consultant evaluates every aspect of your personal presentation and provides tailored recommendations across colours, clothing, hairstyles, makeup, accessories and grooming, bringing everything together into one cohesive image."
       },
       {
-        "question": "Who is the Presence & Image Edit for?",
-        "answer": "Leaders, founders, public figures, creators and anyone in a major transition who wants their image to reflect where they are going."
+        "question": "How is The Signature 360° Presence & Image Edit different from Personal Style Reset?",
+        "answer": "Personal Style Reset focuses on redefining your personal style, discovering your aesthetic and creating a style direction that reflects who you are and how you want to be perceived.\nThe Signature 360° Presence & Image Edit goes further by bringing together every aspect of image consulting, including colour analysis, body shape, face shape, personal style, wardrobe, hairstyles, makeup and grooming, into one complete personal image transformation."
       },
       {
-        "question": "Is there an image consultant in Hyderabad who works online too?",
-        "answer": "Yes. The Image Project is based in Hyderabad and offers the Presence & Image Edit both in person and online."
+        "question": "Who should book The Signature 360° Presence & Image Edit?",
+        "answer": "Anyone looking for a complete personal makeover, a fresh style direction or a cohesive image that reflects their personality, lifestyle and aspirations."
+      },
+      {
+        "question": "How many sessions does the complete image consultation take?",
+        "answer": "The Signature 360° Presence & Image Edit typically involves four to five personalised sessions, allowing time to explore, assess and develop each aspect of your image."
+      },
+      {
+        "question": "Can I consult an image consultant in Hyderabad online?",
+        "answer": "Yes. The Image Project, based in Hyderabad, offers personalised image consulting services through in-person and online consultations, subject to the service requirements."
       }
-    ],
-    "bookingLine": "Shape how you are seen.",
-    "bookingText": "Book your image consultation with The Image Project, Hyderabad.",
-    "bookingPrompt": "Book your Presence & Image Edit.",
-    "button": "Book a consultation"
-  },
-  "find-your-personal-style": {
-    "promise": "A style that is unmistakably yours.",
-    "directAnswer": "Signature Style Discovery is a personal style consultation that defines how you like to dress, based on your personality, lifestyle and the looks you are drawn to.",
-    "intro": [
-      "You leave with your style words and a blueprint that turns them into outfits."
-    ],
-    "quickFacts": [
-      {
-        "label": "Ideal for",
-        "value": "A full wardrobe and nothing to wear."
-      },
-      {
-        "label": "Format",
-        "value": "In person and online."
-      },
-      {
-        "label": "Duration",
-        "value": "60–90 minutes."
-      },
-      {
-        "label": "You receive",
-        "value": "Your style words, a mood board and a style blueprint."
-      }
-    ],
-    "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
-    "pairSuffix": ".",
-    "whoItsFor": [
-      "You like many styles and can’t settle on one.",
-      "Your best pieces rarely work together.",
-      "Looks you admire never feel like you.",
-      "Your style doesn’t say what you want it to."
-    ],
-    "sessionSteps": [
-      {
-        "title": "Questionnaire",
-        "description": "Your week, your favourite outfits and the styles you admire."
-      },
-      {
-        "title": "The pattern",
-        "description": "What the pieces you actually wear have in common."
-      },
-      {
-        "title": "Your style words",
-        "description": "Three words that define you, such as relaxed, refined, earthy."
-      },
-      {
-        "title": "Into outfits",
-        "description": "Silhouettes, colours, prints, textures and accessories."
-      }
-    ],
-    "deliverablesIntro": "A lasting framework for how you dress and shop.",
-    "deliverables": [
-      {
-        "title": "Three style words",
-        "description": "Defined and easy to apply."
-      },
-      {
-        "title": "Mood board",
-        "description": "Your aesthetic, at a glance."
-      },
-      {
-        "title": "Style blueprint",
-        "description": "Signature silhouettes, prints, fabrics and accessories."
-      },
-      {
-        "title": "Outfit formulas",
-        "description": "For work, weekends and evenings."
-      },
-      {
-        "title": "Style filter",
-        "description": "A quick test before every purchase."
-      }
-    ],
-    "results": [
-      {
-        "title": "Your wardrobe becomes a collection.",
-        "description": "Every piece belongs."
-      },
-      {
-        "title": "Dressing is effortless.",
-        "description": "Faster decisions, more enjoyment."
-      },
-      {
-        "title": "You shop with discernment.",
-        "description": "You know instantly what isn’t you."
-      },
-      {
-        "title": "Your style is recognisable.",
-        "description": "People associate a look with you."
-      }
-    ],
-    "faqs": [
-      {
-        "question": "How do I find my personal style?",
-        "answer": "Start with the pieces you wear most and feel best in. Find what they share in shape, fabric, colour and mood, and sum it up in three words. A personal style consultation makes this quick and precise."
-      },
-      {
-        "question": "Will I need a new wardrobe?",
-        "answer": "No. Most people already own the core of their style. Your blueprint shows what expresses it and the few additions that would complete it."
-      },
-      {
-        "question": "Can my style blueprint guide designer and bespoke pieces?",
-        "answer": "Yes. It is a clear brief for designers, tailors and boutiques, so every investment piece reflects your style."
-      },
-      {
-        "question": "Can I do a personal style consultation online?",
-        "answer": "Yes. Signature Style Discovery is available in person in Hyderabad and online."
-      }
-    ],
-    "bookingLine": "Define your signature.",
-    "bookingText": "Book your personal style consultation in Hyderabad or online.",
-    "bookingPrompt": "Book your Signature Style Discovery.",
-    "button": "Book a session"
+    ]
   },
   "wardrobe-audit-style-reset": {
-    "promise": "Your life has moved on. Your wardrobe should too.",
-    "directAnswer": "Style Reset is a wardrobe audit and style refresh for when your clothes no longer fit your life, body or role. We decide what to keep, alter or let go, and build new outfits from what stays.",
+    "promise": "Ready for a new version of you?",
+    "directAnswer": "Style Reset is a personalised style transformation for anyone looking to redefine how they present themselves, create a new personal image or align their style with their evolving goals and aspirations. We help you discover and build a personal style that reflects who you are, how you want to be perceived and the impression you want to create across different settings.",
     "intro": [
-      "You leave with fresh looks from your own wardrobe and a short list for the gaps."
+      "You leave with a personalised Style Blueprint that brings clarity, consistency and impact to your image across every role and aspect of your life."
     ],
     "quickFacts": [
       {
         "label": "Ideal for",
-        "value": "New parents, career changers, returns to work and life changes."
+        "value": "People looking to redefine their personal style and image, stepping into new careers, motherhood or life chapters"
       },
       {
         "label": "Format",
@@ -768,7 +719,15 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
+    "pairs": [
+      {
+        "title": "Signature Style Discovery"
+      },
+      {
+        "title": "Personal Shopping",
+        "slug": "personal-shopper"
+      }
+    ],
     "pairSuffix": ".",
     "whoItsFor": [
       "Your life has changed but your wardrobe hasn’t.",
@@ -782,8 +741,8 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "description": "Your life today and how you want to feel in your clothes."
       },
       {
-        "title": "Wardrobe audit",
-        "description": "Keep, alter or let go, piece by piece."
+        "title": "Re-defining your new style",
+        "description": "A style that reflects who you are and who you aspire to be."
       },
       {
         "title": "New outfits",
@@ -794,48 +753,44 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "description": "The few additions that create the most new looks."
       }
     ],
-    "deliverablesIntro": "A wardrobe you wear, and a clear plan for what comes next.",
+    "deliverablesIntro": "A personalised style blueprint built around your personality, aspirations, lifestyle and how you want to be perceived.",
     "deliverables": [
       {
-        "title": "Keep, alter and let-go list",
-        "description": "With notes for your tailor."
+        "title": "Personal style direction",
+        "description": "Define the aesthetic and image you want to create."
       },
       {
-        "title": "Outfit photographs",
-        "description": "New looks from your own wardrobe."
+        "title": "Signature looks",
+        "description": "Discover styles and outfit inspirations that reflect your desired image."
       },
       {
-        "title": "Priority shopping list",
-        "description": "Starting with the first three pieces."
+        "title": "Styling recommendations",
+        "description": "Guidance on how to bring your style together."
       },
       {
-        "title": "Organisation tips",
-        "description": "See everything you own at a glance."
+        "title": "Personal Style Blueprint",
+        "description": "A practical guide to carry your new style across different settings and occasions."
       }
     ],
     "results": [
       {
-        "title": "A smaller, smarter wardrobe.",
-        "description": "Every piece earns its place."
+        "title": "A style that reflects you.",
+        "description": "Aligned with your personality and aspirations."
       },
       {
-        "title": "New looks, no new spending.",
-        "description": "Familiar pieces, new combinations."
+        "title": "A stronger personal image.",
+        "description": "Create the impression you want across every role."
       },
       {
-        "title": "Focused shopping.",
-        "description": "A short list replaces impulse buys."
+        "title": "Confidence in your choices.",
+        "description": "Know what to wear and how to style it."
       },
       {
-        "title": "Clothes for your life today.",
-        "description": "Dressed for who you are now."
+        "title": "A consistent identity.",
+        "description": "A recognisable personal style across all aspects of life."
       }
     ],
     "faqs": [
-      {
-        "question": "What is a wardrobe audit?",
-        "answer": "A wardrobe audit is a piece-by-piece review of your clothes with an image consultant. You decide what to keep, alter or let go, and build new outfits from what stays."
-      },
       {
         "question": "Do I need to replace my whole wardrobe?",
         "answer": "Rarely. Most people keep more than they expect. A Style Reset shows what still works, what a tailor can fix, and the few additions that matter."
@@ -848,11 +803,7 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Can a Style Reset be done online?",
         "answer": "Yes. You show us your wardrobe on a video call and we audit and style it with you in real time."
       }
-    ],
-    "bookingLine": "Refresh your wardrobe.",
-    "bookingText": "Book your wardrobe audit and Style Reset in Hyderabad or online.",
-    "bookingPrompt": "Book your Style Reset.",
-    "button": "Book a session"
+    ]
   },
   "event-styling": {
     "promise": "One occasion. One complete look.",
@@ -883,7 +834,16 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
+    "pairs": [
+      {
+        "title": "Personal Shopping",
+        "slug": "personal-shopper"
+      },
+      {
+        "title": "Korean Colour Analysis",
+        "slug": "korean-colour-analysis"
+      }
+    ],
     "pairSuffix": ".",
     "whoItsFor": [
       "A big occasion is coming and you haven’t decided what to wear.",
@@ -963,15 +923,11 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Can you style me for a whole wedding season?",
         "answer": "Yes. Clients often book a series of looks for a wedding season or a calendar of events, each one distinct."
       }
-    ],
-    "bookingLine": "Arrive at your best.",
-    "bookingText": "Book your event stylist in Hyderabad or online.",
-    "bookingPrompt": "Book your Event Styling.",
-    "button": "Book a session"
+    ]
   },
   "personal-shopper": {
     "promise": "Every piece, chosen with purpose.",
-    "directAnswer": "Personal shopping is a guided shopping experience with an image consultant, in Hyderabad stores and boutiques or online. We choose pieces that suit your colours, proportions and style, and work with what you already own.",
+    "directAnswer": "Personal shopping is a guided shopping experience with an image consultant, in Hyderabad stores and boutiques or online. We choose pieces that suit your colours, proportions and style.",
     "intro": [
       "Fewer pieces. Every one worn."
     ],
@@ -982,7 +938,7 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       },
       {
         "label": "Format",
-        "value": "In-store in Hyderabad, or an online wishlist review."
+        "value": "In-store in Hyderabad, or online shopping links."
       },
       {
         "label": "Duration",
@@ -994,11 +950,24 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       },
       {
         "label": "You receive",
-        "value": "Chosen pieces, outfit combinations and a shopping record."
+        "value": "Chosen pieces, outfit combinations, shopping links and a shopping record."
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
+    "pairs": [
+      {
+        "title": "Korean Colour Analysis",
+        "slug": "korean-colour-analysis"
+      },
+      {
+        "title": "Body Shape Assessment",
+        "slug": "body-shape-analysis"
+      },
+      {
+        "title": "Style Reset",
+        "slug": "wardrobe-audit-style-reset"
+      }
+    ],
     "pairSuffix": ".",
     "whoItsFor": [
       "Shopping leaves you tired or unsure.",
@@ -1028,11 +997,11 @@ export const servicePageContent: Record<string, ServicePageContent> = {
     "deliverables": [
       {
         "title": "Chosen pieces",
-        "description": "Suited to your colours, shape and style."
+        "description": "Suited to your requirements."
       },
       {
         "title": "Outfit combinations",
-        "description": "New pieces with what you own."
+        "description": "Curated combinations from your shopping."
       },
       {
         "title": "Alteration notes",
@@ -1074,11 +1043,7 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Can you advise on designer and luxury purchases?",
         "answer": "Yes. We help you judge whether a significant piece suits you, fits your wardrobe and will be worn often."
       }
-    ],
-    "bookingLine": "Shop with clarity.",
-    "bookingText": "Book your personal shopper in Hyderabad or online.",
-    "bookingPrompt": "Book your Personal Shopping session.",
-    "button": "Book a session"
+    ]
   },
   "bridal-styling": {
     "promise": "Every function, every photograph, in your colours.",
@@ -1105,8 +1070,17 @@ export const servicePageContent: Record<string, ServicePageContent> = {
       }
     ],
     "pairLabel": "Pairs with",
-    "pairSeparator": ", ",
-    "pairSuffix": " for guests.",
+    "pairs": [
+      {
+        "title": "Personal Shopping",
+        "slug": "personal-shopper"
+      },
+      {
+        "title": "Event Styling for guests",
+        "slug": "event-styling"
+      }
+    ],
+    "pairSuffix": ".",
     "edits": [
       [
         "The Bride's Edit",
@@ -1138,23 +1112,19 @@ export const servicePageContent: Record<string, ServicePageContent> = {
     "sessionSteps": [
       {
         "title": "Wedding brief",
-        "description": "Functions, venues, timings, traditions and colour themes."
+        "description": "Understand the wedding functions, venues, schedules, traditions and overall vision."
       },
       {
         "title": "Analysis",
-        "description": "Colour, body shape and face shape for each person."
+        "description": "Individual colour, body shape and face shape analysis for each person."
       },
       {
-        "title": "Function plan",
-        "description": "Colours, silhouettes and fabrics for every event."
-      },
-      {
-        "title": "Finishing details",
-        "description": "Jewellery, necklines, drapes, safas, hair and grooming."
+        "title": "Curated outfit looks",
+        "description": "Personalised outfit looks curated for every function, creating a cohesive wedding wardrobe."
       },
       {
         "title": "Shopping support",
-        "description": "Optional sessions with your designers."
+        "description": "Optional personal shopping assistance and coordination with designers."
       }
     ],
     "deliverablesIntro": "One clear plan for you, your family and your designers.",
@@ -1223,10 +1193,6 @@ export const servicePageContent: Record<string, ServicePageContent> = {
         "question": "Do you work with destination weddings and families abroad?",
         "answer": "Yes. Online consultations let us work with families across cities and countries, with in-person sessions in Hyderabad around your travel dates."
       }
-    ],
-    "bookingLine": "Plan looks you will treasure.",
-    "bookingText": "Book The Wedding Edit with a wedding stylist in Hyderabad.",
-    "bookingPrompt": "Book The Wedding Edit.",
-    "button": "Plan my wedding looks"
+    ]
   }
 };

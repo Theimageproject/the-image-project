@@ -15,6 +15,7 @@ import { HomeComponent } from './components/home/home.component';
 import { ServicesComponent } from './components/services/services.component';
 import { PlanComponent } from './components/plan/plan.component';
 import { TestimonialsComponent } from './components/testimonials/testimonials.component';
+import { InstagramLinkComponent } from './components/instagram-link.component';
 import { ContactComponent } from './components/contact/contact.component';
 
 @NgModule({
@@ -34,6 +35,7 @@ import { ContactComponent } from './components/contact/contact.component';
   ],
   imports: [
     BrowserModule,
+    InstagramLinkComponent,
     RouterModule.forRoot(appRoutes, {
       anchorScrolling: 'enabled',
       scrollPositionRestoration: 'enabled',

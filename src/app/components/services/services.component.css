@@ -1,24 +1,20 @@
-.service-finder {
-  margin: 0 0 28px;
+.services-clarity-call {
+  padding-block: var(--space-lg);
+  text-align: left;
+}
+
+.services-clarity-call .btn-primary {
+  font-size: clamp(0.8125rem, 1.5vh, 1rem);
+  padding: 1em clamp(1rem, 4vw, 2.75rem);
+}
+
+.section-eyebrow.service-finder {
+  margin-bottom: 1.75rem;
 }
 
 .services-section .section-header {
   margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
   padding-bottom: clamp(0.75rem, 1.5vh, 1.25rem);
-}
-
-.service-finder-header {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.5rem, 1.2vw, 1.25rem);
-  font-size: clamp(0.875rem, 1.6vh, 1.5rem);
-  color: var(--accent-text);
-}
-
-.service-finder-header .section-eyebrow {
-  font-family: var(--font-body);
-  font-size: inherit;
-  margin-bottom: 0;
 }
 
 .service-card-takeaway {

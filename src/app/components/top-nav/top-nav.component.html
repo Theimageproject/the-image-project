@@ -23,9 +23,10 @@
         }
       </ul>
       <!-- Desktop CTA -->
-      <a class="nav-cta" routerLink="/enquire">Enquire</a>
+      <a class="nav-cta" routerLink="/enquire">Collaborate</a>
       <!-- Hamburger (Mobile) -->
-      <button class="hamburger" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+      <button #menuToggle type="button" class="hamburger" (click)="toggleMobileMenu()"
+        aria-label="Toggle menu" aria-controls="mobile-menu" [attr.aria-expanded]="isMobileOpen">
         <span [class.open]="isMobileOpen"></span>
         <span [class.open]="isMobileOpen"></span>
         <span [class.open]="isMobileOpen"></span>
@@ -37,7 +38,7 @@
 
 <!-- Mobile Menu Overlay -->
 @if (!isServicePage) {
-  <ul class="mobile-menu" [class.open]="isMobileOpen">
+  <ul id="mobile-menu" class="mobile-menu" [class.open]="isMobileOpen">
     @for (link of navLinks; track link) {
       <li>
         @if (link.path) {
@@ -48,7 +49,7 @@
       </li>
     }
     <li>
-      <a class="mobile-menu__cta" routerLink="/enquire" (click)="closeMobileMenu()">Enquire →</a>
+      <a class="mobile-menu__cta" routerLink="/enquire" (click)="closeMobileMenu()">Collaborate →</a>
     </li>
   </ul>
 }

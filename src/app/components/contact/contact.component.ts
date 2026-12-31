@@ -1,6 +1,4 @@
 import { Component, Inject, Input, OnDestroy, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { PageMetadata } from '../../services/page-metadata';
 import { Subject, takeUntil, timer } from 'rxjs';
 import {
   CLARITY_CALL_GMAIL_URL,
@@ -12,7 +10,6 @@ import { NewsletterService } from '../../services/newsletter.service';
 
 @Component({
     selector: 'app-contact',
-    host: { '[class.enquire-page]': 'isEnquirePage' },
     templateUrl: './contact.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
@@ -33,24 +30,11 @@ export class ContactComponent implements OnDestroy {
   private newsletterMessageTimer?: ReturnType<typeof setTimeout>;
 
   @Input() showEnquiries = false;
-  readonly isEnquirePage: boolean;
 
   constructor(
-    route: ActivatedRoute,
-    pageMetadata: PageMetadata,
     @Inject(DOCUMENT) private readonly document: Document,
     private readonly newsletterService: NewsletterService,
-  ) {
-    this.isEnquirePage = route.snapshot.component === ContactComponent;
-    if (this.isEnquirePage) {
-      pageMetadata.setPage(
-        'Enquire | The Image Project',
-        'Enquire about brand collaborations and corporate workshops with The Image Project.',
-        'enquire',
-        'Enquire',
-      );
-    }
-  }
+  ) {}
 
   openMail(event: MouseEvent, mailTo = this.mailTo, gmailUrl = this.gmailUrl): void {
     event.preventDefault();
@@ -88,10 +72,10 @@ export class ContactComponent implements OnDestroy {
     this.newsletterSubmitting = true;
     this.newsletterMessage = '';
     try {
-      await this.newsletterService.subscribe(email, botField);
+      const confirmation = await this.newsletterService.subscribe(email, botField);
       form.reset();
       this.newsletterEmail = '';
-      this.newsletterMessage = 'Subscribed';
+      this.newsletterMessage = confirmation;
       this.newsletterMessageTimer = setTimeout(() => {
         this.newsletterMessage = '';
         this.newsletterMessageTimer = undefined;

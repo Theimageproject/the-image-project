@@ -1,0 +1,13 @@
+{
+  "/brand-partners-feed": {
+    "target": "https://drive.google.com",
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/brand-partners-feed.*$": "/embeddedfolderview?id=1J6ysAa7SCV_CC1RzUOobWfKdkCiSIYDO"
+    },
+    "headers": {
+      "Cookie": "",
+      "Authorization": ""
+    }
+  }
+}

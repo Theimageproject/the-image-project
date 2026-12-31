@@ -110,28 +110,14 @@ Best regards,
 [Your Name]
 [Phone]`,
   },
-  'image-consultant': {
-    subject: 'Presence and Image Edit enquiry: [Your Name]',
+  'the-signature-360': {
+    subject: 'The Signature 360° Presence & Image Edit enquiry: [Your Name]',
     body: `Hi The Image Project team,
 
-I’m [Your Name] and I’m interested in your Presence & Image Edit service.
+I’m [Your Name] and I’m interested in The Signature 360° Presence & Image Edit.
 I want my image, presence and the way I show up to finally tell the story I want the world to see.
 
 What you’d like to work on: [Work, social, a new chapter, anything]
-Preferred dates: [A few dates or days that work]
-Additional comments: [Anything you’d like us to know]
-
-Best regards,
-[Your Name]
-[Phone]`,
-  },
-  'find-your-personal-style': {
-    subject: 'Signature Style Discovery enquiry: [Your Name]',
-    body: `Hi The Image Project team,
-
-I’m [Your Name] and I’m interested in your Signature Style Discovery service.
-My wardrobe has a lot of personality. Unfortunately, about six different ones. I’d like to find mine.
-
 Preferred dates: [A few dates or days that work]
 Additional comments: [Anything you’d like us to know]
 

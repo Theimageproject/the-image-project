@@ -2,74 +2,20 @@
   <div class="section-header">
     <div class="section-header-left" appReveal>
       <span class="section-eyebrow">Client Stories</span>
-      <h2 class="section-title">
-        @if (activeStoriesView === 'brand-partners') {
-          Collaboration
-        } @else {
-          What they <em>say.</em>
-        }
-      </h2>
-    </div>
-    <div class="stories-view-toggle" role="group" aria-label="Choose stories view">
-      <button type="button" [class.active]="activeStoriesView === 'testimonials'"
-        [attr.aria-pressed]="activeStoriesView === 'testimonials'"
-        (click)="setStoriesView('testimonials')">Testimonials</button>
-      <button type="button" [class.active]="activeStoriesView === 'brand-partners'"
-        [attr.aria-pressed]="activeStoriesView === 'brand-partners'" (click)="setStoriesView('brand-partners')">Brand
-        partners</button>
+      <h2 class="section-title">What they <em>say.</em></h2>
     </div>
   </div>
 
-  <div class="stories-view-content" [class.slide-from-right]="storiesSlideDirection === 'from-right'"
-    [class.slide-from-left]="storiesSlideDirection === 'from-left'">
-    @if (activeStoriesView === 'testimonials') {
-    <div class="testimonials-grid">
-      @for (testimonial of testimonials; track testimonial) {
-      <div class="testimonial-card" [class.testimonial-card--featured]="testimonial.featured" appReveal>
-        <span class="t-mark">&quot;</span>
-        <p class="t-text">{{ testimonial.text }}</p>
-        <div class="t-author">
-          <span class="t-name">{{ testimonial.name }}</span>
-          <span class="t-detail">{{ testimonial.detail }}</span>
-        </div>
+  <div class="testimonials-grid">
+    @for (testimonial of testimonials; track testimonial) {
+    <div class="testimonial-card" [class.testimonial-card--featured]="testimonial.featured" appReveal>
+      <span class="t-mark">&quot;</span>
+      <p class="t-text">{{ testimonial.text }}</p>
+      <div class="t-author">
+        <span class="t-name">{{ testimonial.name }}</span>
+        <span class="t-detail">{{ testimonial.detail }}</span>
       </div>
-      }
     </div>
-    } @else {
-    <section class="brand-partners-view" aria-label="B2B stories and partnerships">
-      <div class="brand-stories">
-        @if (isLoadingBrandStories) {
-        <div class="brand-stories-status" role="status" aria-live="polite">
-          <span class="brand-stories-spinner" aria-hidden="true"></span>
-          Loading B2B stories…
-        </div>
-        } @else if (brandStoriesError) {
-        <div class="brand-stories-status brand-stories-status--error" role="alert">
-          <p>{{ brandStoriesError }}</p>
-          <button type="button" (click)="retryBrandStories()">
-            Try again
-          </button>
-        </div>
-        } @else if (!brandStoryImages.length) {
-        <p class="brand-stories-status">No partnership stories are available yet.</p>
-        } @else {
-        <div class="brand-stories-gallery">
-          @for (image of brandStoryImages; track image.id) {
-          <figure class="brand-story-image">
-            <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async">
-          </figure>
-          }
-        </div>
-        }
-      </div>
-
-      <div class="brand-partners-panel">
-        <h3>Have a partnership in mind?</h3>
-        <p>Tell us about your brand and the collaboration you would like to explore.</p>
-        <a [href]="brandPartnerMailTo">Enquire about a partnership <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
     }
   </div>
 </section>
-<app-contact [showEnquiries]="activeStoriesView === 'brand-partners'"></app-contact>

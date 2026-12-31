@@ -1,5 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { services } from '../../../assets/data/services';
+import { CLARITY_CALL_MAILTO } from '../../services/clarity-call-email';
 import { PageMetadata } from '../../services/page-metadata';
 
 @Component({
@@ -11,6 +12,7 @@ import { PageMetadata } from '../../services/page-metadata';
 })
 export class ServicesComponent implements OnInit {
   readonly services = services;
+  readonly clarityCallMailto = CLARITY_CALL_MAILTO;
 
   constructor(private readonly pageMetadata: PageMetadata) {}
 
